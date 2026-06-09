@@ -1,0 +1,47 @@
+/*
+ * Most styling now lives in MUI theme + sx props on the components.
+ * This file is intentionally tiny — only globals MUI doesn't cover
+ * (full-bleed viewport, a11y helpers, the streaming-text cursor).
+ */
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Visually hide an element while keeping it accessible to assistive tech. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Blinking caret next to streaming assistant text. */
+.streaming-cursor {
+  display: inline-block;
+  width: 6px;
+  height: 1em;
+  background: currentColor;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  animation: tour-agent-blink 1s steps(2, start) infinite;
+}
+
+@keyframes tour-agent-blink {
+  to {
+    visibility: hidden;
+  }
+}

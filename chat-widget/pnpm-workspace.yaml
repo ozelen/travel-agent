@@ -1,0 +1,5 @@
+# Single-package workspace marker so pnpm settings (e.g. allowBuilds)
+# can live in YAML rather than the deprecated `pnpm` field of package.json.
+packages: []
+allowBuilds:
+  esbuild: true
