@@ -1,0 +1,85 @@
+[project]
+name = "travel-catalog"
+version = "0.1.0"
+description = "Travel Catalog — authoritative travel data service for Tour Agent (TA-004 skeleton)."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "Proprietary" }
+authors = [{ name = "Oleksiy Zelenyuk", email = "o@zelen.uk" }]
+dependencies = [
+    "django>=5.1,<5.2",
+    "psycopg[binary]>=3.2,<4",
+    "django-redis>=5.4,<6",
+    "structlog>=24.4,<25",
+    "pydantic>=2.8,<3",
+    "gunicorn>=22.0,<24",
+    # Provider integrations (TA-006: IRIX hotels). httpx for sync HTTP, tenacity
+    # for retry policy. PyJWT only used decode-without-verify for token exp.
+    "httpx>=0.27,<0.29",
+    "tenacity>=8.5,<10",
+    "pyjwt>=2.9,<3",
+    # OpenTelemetry — stubs only at this stage; full wiring lands in TA-010.
+    "opentelemetry-api>=1.27,<2",
+    "opentelemetry-sdk>=1.27,<2",
+    # Real MCP server (FastMCP). Hosts the same 4 catalog tools that the
+    # custom Django dispatcher exposes; consumed by langchain-mcp-adapters
+    # on the agent side.
+    "mcp>=1.4,<2",
+    "uvicorn>=0.32,<1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3,<9",
+    "pytest-django>=4.9,<5",
+    "ruff>=0.6,<0.13",
+    "mypy>=1.11,<2",
+    "django-stubs>=5.1,<6",
+    "jsonschema>=4.23,<5",
+    "respx>=0.21,<0.23",
+]
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/travel_catalog"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "DJ"]
+ignore = ["S101"]  # asserts ok in tests
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S", "DJ"]
+
+[tool.mypy]
+python_version = "3.12"
+strict_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+# mypy is enforced only at boundaries (services, mcp_tools, contracts).
+files = [
+    "src/travel_catalog/apps/mcp_tools",
+    "src/travel_catalog/apps/destinations/services.py",
+    "src/travel_catalog/apps/hotels/services.py",
+    "src/travel_catalog/apps/pricing/services.py",
+]
+
+[[tool.mypy.overrides]]
+module = ["django.*", "django_redis.*", "structlog.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "travel_catalog.settings.dev"
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+filterwarnings = [
+    "ignore::DeprecationWarning:django.*",
+]
