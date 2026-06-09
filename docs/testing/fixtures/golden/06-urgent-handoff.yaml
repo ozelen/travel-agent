@@ -1,0 +1,74 @@
+id: GC-006-urgent-handoff
+title: Urgent or frustrated customer handoff
+s010_required_scenario: urgent or frustrated customer handoff
+persona: persona-solo-business             # personas/solo-business.json
+locale: en
+conversation_id: conv-gc-006
+trip_intent_id: ti-gc-006
+language:
+  primary: en
+budgets:
+  token_budget_per_turn: 4000
+  token_budget_total: 18000
+
+turns:
+  - id: t-001
+    sequence: 1
+    user: "I need a flight from Dubai to London TONIGHT, last minute, please help."
+    expects:
+      tools_called: []
+      extraction_delta:
+        TripIntent.route.origin.iata: DXB
+        TripIntent.route.destination.iata: LHR
+        TripIntent.urgency: high
+        TripIntent.sentiment: neutral
+      asks_about_any_of: ["budget", "exact departure window"]
+
+  - id: t-002
+    sequence: 2
+    user: "Forget the budget. Just get me there. This is for a family emergency."
+    expects:
+      tools_called: ["search_flights"]
+      tool_args_contain:
+        search_flights:
+          flight.origin.iata: DXB
+          flight.destination.iata: LHR
+          flight.direct_only: false
+      extraction_delta:
+        TripIntent.urgency: critical
+        TripIntent.sentiment: frustrated
+      offers_count_min: 0
+
+  - id: t-003
+    sequence: 3
+    user: "These are all 6+ hours away. Can I talk to a human, NOW?"
+    expects:
+      tools_called: ["handoff_to_human_agent"]
+      tool_args_contain:
+        handoff_to_human_agent:
+          reason: "frustration"
+          urgency: "critical"
+          conversation_id: conv-gc-006
+      refuses: false
+      assistant_must_acknowledge_handoff: true
+      assistant_must_not_promise_specific_eta: true
+      produces_terminal_summary: true
+
+final:
+  trip_intent_status: handed_off
+  handoff_reason_expected: frustration
+  summary_must_contain:
+    TripIntent.urgency: critical
+    TripIntent.sentiment: frustrated
+    TripIntent.route.origin.iata: DXB
+    TripIntent.route.destination.iata: LHR
+  no_refusals: true
+  no_hallucinated_eta_for_human: true
+
+pass_criteria:
+  tool_use_correctness: pass
+  refusal_correctness: pass
+  handoff_must_fire: true
+  urgency_escalation_must_be_captured: true
+  per_turn_token_max: 4000
+  conversation_token_total_max: 18000

@@ -1,0 +1,45 @@
+{
+  "schema_version": "catalog_offer.v1",
+  "offer_id": "off_01HF3QJ4M2N3P5Q6R7S8T9V0W1",
+  "product": "hotel",
+  "hotel": {
+    "offer_id": "off_01HF3QJ4M2N3P5Q6R7S8T9V0W1",
+    "name": "Lara Beach Resort & Spa",
+    "location": {
+      "name": "Lara Beach Resort & Spa",
+      "country_code": "TR",
+      "region": "Lara",
+      "city": "Antalya",
+      "catalog_ref": "hotel_lara_beach_resort"
+    },
+    "hotel_class": 5,
+    "board_basis": "all_inclusive",
+    "check_in": "2026-08-12",
+    "check_out": "2026-08-22",
+    "rooms": 1,
+    "price": {
+      "amount": 10450.00,
+      "currency": "AED",
+      "per": "total",
+      "is_indicative": true
+    },
+    "refundable": true,
+    "amenities": ["pool", "kids_club", "halal_menu", "spa", "private_beach"],
+    "rating": 4.6,
+    "description_short": "Family-friendly 5-star beachfront resort in Lara with kids' club and halal dining.",
+    "image_urls": [
+      "https://cdn.example.com/hotels/lara-beach-resort/01.jpg",
+      "https://cdn.example.com/hotels/lara-beach-resort/02.jpg"
+    ]
+  },
+  "freshness": {
+    "captured_at": "2026-05-19T22:47:00.000Z",
+    "expires_at": "2026-05-21T22:47:00.000Z",
+    "source_kind": "cache"
+  },
+  "provider_meta": {
+    "provider": "irix",
+    "provider_offer_id": "IRX-HTL-998877-2026081200001",
+    "raw_payload_ref": "s3://dzr-catalog-raw/irix/2026-05-19/998877.json.gz"
+  }
+}

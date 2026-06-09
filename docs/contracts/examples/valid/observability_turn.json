@@ -1,0 +1,25 @@
+{
+  "schema_version": "turn_observability.v1",
+  "conversation_id": "conv_01HF3QH7N1A2B3C4D5E6F7G8H9",
+  "turn_id": "turn_012",
+  "sequence": 71,
+  "started_at": "2026-05-21T09:29:00.000Z",
+  "completed_at": "2026-05-21T09:29:14.620Z",
+  "latency_ms": 14620,
+  "llm_calls": 2,
+  "tool_calls": 1,
+  "failed_tool_calls": 1,
+  "token_usage_total": {
+    "schema_version": "token_usage.v1",
+    "provider": "openai",
+    "model_id": "gpt-4o-mini-2024-07-18",
+    "input_tokens": 9230,
+    "cached_input_tokens": 7100,
+    "output_tokens": 478,
+    "reasoning_tokens": 0,
+    "cost_usd": 0.00261
+  },
+  "cost_usd_total": 0.00268,
+  "trace_id": "trace_01HF3QJ8AB",
+  "span_id": "span_01HF3QJ8AB-turn-012"
+}

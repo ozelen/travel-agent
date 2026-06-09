@@ -1,0 +1,89 @@
+[
+  {
+    "schema_version": "mcp_tool_call.v1",
+    "tool_call_id": "tc-gc-006-001",
+    "conversation_id": "conv-gc-006",
+    "turn_id": "t-002",
+    "audit_id": "audit-gc-006-001",
+    "tool_name": "search_flights",
+    "tool_version": "v1",
+    "args_schema_ref": "catalog.json#/$defs/FlightSearchCriteria",
+    "result_schema_ref": "catalog.json#/$defs/CatalogSearchResponse",
+    "args": {
+      "origin": {"iata": "DXB", "city": "Dubai", "country_code": "AE"},
+      "destination": {"iata": "LHR", "city": "London", "country_code": "GB"},
+      "dates": {"earliest": "2026-06-03", "latest": "2026-06-04", "flexible_days": 0},
+      "is_round_trip": false,
+      "travelers": [{"age_band": "adult"}],
+      "direct_only": false
+    },
+    "result_summary": {
+      "offers_count": 4,
+      "served_from": "live",
+      "warnings_count": 0,
+      "earliest_departure_in_minutes": 380
+    },
+    "result_ref": "fixture://catalog/search_flights/gc-006-001",
+    "auth": {
+      "principal_kind": "service",
+      "principal_id": "agent-api",
+      "scopes": ["catalog.search"]
+    },
+    "status": "succeeded",
+    "started_at": "2026-06-03T15:00:22Z",
+    "completed_at": "2026-06-03T15:00:32Z",
+    "latency_ms": 10000,
+    "token_usage": {
+      "schema_version": "token_usage.v1",
+      "provider": "fixture",
+      "model_id": "fixture-deterministic-v1",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    "cost_usd": 0.0,
+    "metadata": {"idempotency_key": "ik-gc-006-001"}
+  },
+  {
+    "schema_version": "mcp_tool_call.v1",
+    "tool_call_id": "tc-gc-006-002",
+    "conversation_id": "conv-gc-006",
+    "turn_id": "t-003",
+    "audit_id": "audit-gc-006-002",
+    "tool_name": "handoff_to_human_agent",
+    "tool_version": "v1",
+    "args_schema_ref": "mcp/handoff_to_human_agent.input.json",
+    "result_schema_ref": "mcp/handoff_to_human_agent.output.json",
+    "args": {
+      "conversation_id": "conv-gc-006",
+      "trip_intent_id": "ti-gc-006",
+      "reason": "frustration",
+      "urgency": "critical",
+      "summary_ref": "summary://conv-gc-006/v1"
+    },
+    "result_summary": {
+      "handoff_id": "handoff-gc-006-001",
+      "queued": true,
+      "queue": "urgent-travel"
+    },
+    "auth": {
+      "principal_kind": "service",
+      "principal_id": "agent-api",
+      "scopes": ["handoff.create"]
+    },
+    "status": "succeeded",
+    "started_at": "2026-06-03T15:00:58Z",
+    "completed_at": "2026-06-03T15:01:02Z",
+    "latency_ms": 4000,
+    "token_usage": {
+      "schema_version": "token_usage.v1",
+      "provider": "fixture",
+      "model_id": "fixture-deterministic-v1",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    "cost_usd": 0.0,
+    "metadata": {"idempotency_key": "ik-gc-006-002"}
+  }
+]

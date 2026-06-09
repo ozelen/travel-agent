@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://travel-agent.ozelen.dev/contracts/trip_intent.v1.json",
+  "title": "TripIntent",
+  "description": "DRAFT — proposal under TA-002. Per-conversation, ephemeral trip request.",
+  "type": "object",
+  "$defs": {
+    "TripKind": {"type": "string", "enum": ["leisure", "business", "honeymoon", "family", "group", "other"]},
+    "Urgency": {"type": "string", "enum": ["low", "medium", "high", "critical"]},
+    "Sentiment": {"type": "string", "enum": ["positive", "neutral", "negative", "frustrated"]},
+    "TravelerAgeBand": {"type": "string", "enum": ["infant", "child", "teen", "adult", "senior"]},
+    "FollowUpChannel": {"type": "string", "enum": ["chat", "email", "phone", "whatsapp", "telegram", "other"]},
+    "TripIntentStatus": {"type": "string", "enum": ["draft", "ready_for_summary", "summarized", "handed_off", "abandoned"]},
+    "Traveler": {
+      "type": "object",
+      "required": ["age_band"],
+      "properties": {
+        "age_band": {"$ref": "#/$defs/TravelerAgeBand"},
+        "age": {"type": "integer", "minimum": 0, "maximum": 120},
+        "notes": {"type": "string"}
+      }
+    },
+    "DateRange": {
+      "type": "object",
+      "required": ["earliest", "latest"],
+      "properties": {
+        "earliest": {"type": "string", "format": "date"},
+        "latest": {"type": "string", "format": "date"},
+        "flexible_days": {"type": "integer", "minimum": 0, "default": 0}
+      }
+    },
+    "Budget": {
+      "type": "object",
+      "required": ["currency"],
+      "properties": {
+        "amount_min": {"type": "number", "minimum": 0},
+        "amount_max": {"type": "number", "minimum": 0},
+        "currency": {"type": "string", "description": "ISO-4217"},
+        "per": {"type": "string", "enum": ["total", "per_person", "per_night"], "default": "total"},
+        "is_flexible": {"type": "boolean", "default": false}
+      }
+    },
+    "Location": {
+      "type": "object",
+      "properties": {
+        "name": {"type": "string"},
+        "country_code": {"type": "string", "description": "ISO 3166-1 alpha-2"},
+        "region": {"type": "string"},
+        "city": {"type": "string"},
+        "iata": {"type": "string"},
+        "catalog_ref": {"type": "string"}
+      }
+    },
+    "Route": {
+      "type": "object",
+      "properties": {
+        "origin": {"$ref": "#/$defs/Location"},
+        "destination": {"$ref": "#/$defs/Location"},
+        "is_round_trip": {"type": "boolean", "default": true}
+      }
+    },
+    "TripPreferences": {
+      "type": "object",
+      "properties": {
+        "hotel_class": {"type": "string"},
+        "board_basis": {"type": "string"},
+        "direct_flights_only": {"type": "boolean"},
+        "preferred_airlines": {"type": "array", "items": {"type": "string"}},
+        "activity_interests": {"type": "array", "items": {"type": "string"}},
+        "pace": {"type": "string"},
+        "location_in_destination": {"type": "string"}
+      }
+    },
+    "TripConstraints": {
+      "type": "object",
+      "properties": {
+        "visa_concerns": {"type": "array", "items": {"type": "string"}},
+        "passport_validity_months": {"type": "integer", "minimum": 0},
+        "accepted_payment_methods": {"type": "array", "items": {"type": "string"}},
+        "medical": {"type": "array", "items": {"type": "string"}},
+        "accessibility": {"type": "array", "items": {"type": "string"}},
+        "religious": {"type": "array", "items": {"type": "string"}},
+        "family": {"type": "array", "items": {"type": "string"}},
+        "must_be_refundable": {"type": "boolean"},
+        "language_needs": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "ExtractedFact": {"$ref": "extracted_fact.json#/$defs/ExtractedFact"}
+  },
+  "type": "object",
+  "required": ["schema_version", "trip_intent_id", "conversation_id", "status", "created_at", "updated_at"],
+  "properties": {
+    "schema_version": {"type": "string", "const": "trip_intent.v1"},
+    "trip_intent_id": {"type": "string"},
+    "conversation_id": {"type": "string"},
+    "customer_id": {"type": "string"},
+    "kind": {"$ref": "#/$defs/ExtractedFact"},
+    "route": {"$ref": "#/$defs/ExtractedFact"},
+    "dates": {"$ref": "#/$defs/ExtractedFact"},
+    "travelers": {"type": "array", "items": {"$ref": "#/$defs/ExtractedFact"}},
+    "rooms": {"$ref": "#/$defs/ExtractedFact"},
+    "budget": {"$ref": "#/$defs/ExtractedFact"},
+    "preferences": {"$ref": "#/$defs/ExtractedFact"},
+    "constraints": {"$ref": "#/$defs/ExtractedFact"},
+    "urgency": {"$ref": "#/$defs/ExtractedFact"},
+    "sentiment": {"$ref": "#/$defs/ExtractedFact"},
+    "preferred_follow_up": {"$ref": "#/$defs/ExtractedFact"},
+    "status": {"$ref": "#/$defs/TripIntentStatus"},
+    "missing_required_fields": {"type": "array", "items": {"type": "string"}},
+    "created_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"}
+  }
+}

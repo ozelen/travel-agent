@@ -1,0 +1,130 @@
+# Tour Agent — local docker-compose override examples.
+#
+# Copy or merge sections from this file into `docker-compose.override.yml`
+# (which docker compose picks up automatically alongside docker-compose.yml).
+# Each section below is independent — keep only the ones you want.
+#
+#   cp docker-compose.override.example.yml docker-compose.override.yml
+#
+# After editing, run `docker compose config` to confirm the merge is valid.
+
+services:
+
+  # ---------------------------------------------------------------------------
+  # 1. Hot-reload mounts for local source.
+  #    Mount the source tree into the running container and override the
+  #    command to use the framework's dev server. Pairs well with `uv run`
+  #    inside the image. Comment out the services you are not hacking on.
+  # ---------------------------------------------------------------------------
+
+  agent-api:
+    volumes:
+      - ./agent-api/src:/app/src
+      - ./agent-api/migrations:/app/migrations
+    command: ["uvicorn", "agent_api.app:app", "--host", "0.0.0.0", "--port", "8000", "--reload", "--reload-dir", "/app/src"]
+    environment:
+      AGENT_API_LOG_LEVEL: DEBUG
+
+  travel-catalog:
+    volumes:
+      - ./travel-catalog/src:/app/src
+      - ./travel-catalog/manage.py:/app/manage.py
+    command: ["python", "manage.py", "runserver", "0.0.0.0:8001"]
+    environment:
+      DJANGO_SETTINGS_MODULE: travel_catalog.settings.dev
+      CATALOG_DEBUG: "1"
+
+  data-ingestion:
+    volumes:
+      - ./data-ingestion/src:/app/src
+    # `watchmedo auto-restart` is provided by `watchdog`; add it to dev deps.
+    command:
+      - "watchmedo"
+      - "auto-restart"
+      - "--directory=/app/src"
+      - "--pattern=*.py"
+      - "--recursive"
+      - "--"
+      - "celery"
+      - "-A"
+      - "ingest.app"
+      - "worker"
+      - "--loglevel=DEBUG"
+      - "--concurrency=1"
+
+  chat-widget:
+    volumes:
+      - ./chat-widget/src:/app/src
+      - ./chat-widget/public:/app/public
+    command: ["npm", "run", "dev", "--", "--host", "0.0.0.0", "--port", "5173"]
+
+  # ---------------------------------------------------------------------------
+  # 2. Observability stack (per docs/observability/).
+  #    Prometheus + Grafana + Jaeger + OpenTelemetry Collector. The collector
+  #    fans out OTLP from each service to the appropriate backend.
+  #
+  #    To enable, also set OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4318
+  #    in your .env.
+  # ---------------------------------------------------------------------------
+
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.103.0
+    container_name: tour-agent-otel-collector
+    command: ["--config=/etc/otelcol/config.yaml"]
+    volumes:
+      - ./infra/docker/otel-collector/config.yaml:/etc/otelcol/config.yaml:ro
+    ports:
+      - "4317:4317"   # OTLP gRPC
+      - "4318:4318"   # OTLP HTTP
+    networks:
+      - tour-agent
+
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    container_name: tour-agent-prometheus
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.retention.time=24h"
+    volumes:
+      - ./infra/docker/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "9091:9090"
+    networks:
+      - tour-agent
+
+  grafana:
+    image: grafana/grafana:11.2.0
+    container_name: tour-agent-grafana
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+    ports:
+      - "3000:3000"
+    depends_on:
+      - prometheus
+    networks:
+      - tour-agent
+
+  jaeger:
+    image: jaegertracing/all-in-one:1.60
+    container_name: tour-agent-jaeger
+    environment:
+      COLLECTOR_OTLP_ENABLED: "true"
+    ports:
+      - "16686:16686"   # UI
+      - "14268:14268"   # collector HTTP
+    networks:
+      - tour-agent
+
+  # ---------------------------------------------------------------------------
+  # 3. Expose Postgres / Redis on alternative host ports if 5432 / 6379 collide
+  #    with a host-installed instance. Uncomment + adjust as needed.
+  # ---------------------------------------------------------------------------
+
+  # postgres:
+  #   ports:
+  #     - "55432:5432"
+  # redis:
+  #   ports:
+  #     - "56379:6379"

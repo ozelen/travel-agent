@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://travel-agent.ozelen.dev/contracts/extracted_fact.v1.json",
+  "title": "ExtractedFact",
+  "description": "DRAFT — proposal under TA-002. Envelope around any extracted slot value.",
+  "type": "object",
+  "$defs": {
+    "FactSource": {
+      "type": "string",
+      "enum": ["utterance", "inferred", "catalog", "provider", "agent", "system_default"]
+    },
+    "Provenance": {
+      "type": "object",
+      "required": ["conversation_id", "captured_at"],
+      "properties": {
+        "conversation_id": {"type": "string"},
+        "turn_id": {"type": "string"},
+        "tool_call_id": {"type": "string"},
+        "summary_version": {"type": "integer", "minimum": 1},
+        "extractor": {"type": "string"},
+        "captured_at": {"type": "string", "format": "date-time"}
+      }
+    },
+    "Language": {
+      "type": "object",
+      "properties": {
+        "detected": {"type": "string", "description": "BCP-47"},
+        "normalized_to": {"type": "string", "default": "en"},
+        "original_text": {"type": "string"}
+      }
+    },
+    "ExtractedFact": {
+      "type": "object",
+      "required": ["value", "confidence", "source", "provenance"],
+      "properties": {
+        "value": {"description": "Generic. Constrained by consumer schema."},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "source": {"$ref": "#/$defs/FactSource"},
+        "provenance": {"$ref": "#/$defs/Provenance"},
+        "language": {"$ref": "#/$defs/Language"},
+        "is_user_confirmed": {"type": "boolean", "default": false},
+        "superseded_by": {"type": "string"},
+        "notes": {"type": "string"},
+        "extras": {"type": "object"}
+      }
+    }
+  },
+  "$ref": "#/$defs/ExtractedFact"
+}

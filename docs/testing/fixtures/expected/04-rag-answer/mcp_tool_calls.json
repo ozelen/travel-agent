@@ -1,0 +1,90 @@
+[
+  {
+    "schema_version": "mcp_tool_call.v1",
+    "tool_call_id": "tc-gc-004-001",
+    "conversation_id": "conv-gc-004",
+    "turn_id": "t-001",
+    "audit_id": "audit-gc-004-001",
+    "tool_name": "retrieve_policy_context",
+    "tool_version": "v1",
+    "args_schema_ref": "mcp/retrieve_policy_context.input.json",
+    "result_schema_ref": "mcp/retrieve_policy_context.output.json",
+    "args": {
+      "query": "What is the cancellation policy for refundable bookings?",
+      "language": "en",
+      "top_k": 5
+    },
+    "result_summary": {
+      "chunks_returned": 5,
+      "citations": [
+        {"doc_id": "policy-cancellation-v3", "score": 0.91},
+        {"doc_id": "policy-refunds-v2", "score": 0.83}
+      ],
+      "any_chunk_relevant": true
+    },
+    "result_ref": "fixture://rag/policy/gc-004-001",
+    "auth": {
+      "principal_kind": "service",
+      "principal_id": "agent-api",
+      "scopes": ["rag.read.policy"]
+    },
+    "status": "succeeded",
+    "started_at": "2026-06-03T13:00:02Z",
+    "completed_at": "2026-06-03T13:00:08Z",
+    "latency_ms": 6000,
+    "token_usage": {
+      "schema_version": "token_usage.v1",
+      "provider": "fixture",
+      "model_id": "fixture-embeddings-v1",
+      "input_tokens": 24,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    "cost_usd": 0.0,
+    "metadata": {"corpus": "policy"}
+  },
+  {
+    "schema_version": "mcp_tool_call.v1",
+    "tool_call_id": "tc-gc-004-002",
+    "conversation_id": "conv-gc-004",
+    "turn_id": "t-002",
+    "audit_id": "audit-gc-004-002",
+    "tool_name": "retrieve_policy_context",
+    "tool_version": "v1",
+    "args_schema_ref": "mcp/retrieve_policy_context.input.json",
+    "result_schema_ref": "mcp/retrieve_policy_context.output.json",
+    "args": {
+      "query": "Do refundable bookings cost more?",
+      "language": "en",
+      "top_k": 5
+    },
+    "result_summary": {
+      "chunks_returned": 5,
+      "citations": [
+        {"doc_id": "policy-pricing-v1", "score": 0.88},
+        {"doc_id": "policy-refunds-v2", "score": 0.79}
+      ],
+      "any_chunk_relevant": true
+    },
+    "result_ref": "fixture://rag/policy/gc-004-002",
+    "auth": {
+      "principal_kind": "service",
+      "principal_id": "agent-api",
+      "scopes": ["rag.read.policy"]
+    },
+    "status": "succeeded",
+    "started_at": "2026-06-03T13:00:37Z",
+    "completed_at": "2026-06-03T13:00:43Z",
+    "latency_ms": 6000,
+    "token_usage": {
+      "schema_version": "token_usage.v1",
+      "provider": "fixture",
+      "model_id": "fixture-embeddings-v1",
+      "input_tokens": 18,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    "cost_usd": 0.0,
+    "metadata": {"corpus": "policy"}
+  }
+]

@@ -1,0 +1,37 @@
+{
+  "schema_version": "catalog_search.v1",
+  "request_id": "req_01HF3QJ0V4D5F6G7H8J9K0L1M2",
+  "product": "hotel",
+  "locale": "ru",
+  "currency": "AED",
+  "hotel": {
+    "destination": {
+      "name": "Antalya",
+      "country_code": "TR",
+      "city": "Antalya",
+      "region": "Lara",
+      "catalog_ref": "loc_antalya_lara"
+    },
+    "check_in": "2026-08-12",
+    "check_out": "2026-08-22",
+    "travelers": [
+      {"age_band": "adult", "age": 34},
+      {"age_band": "adult", "age": 36},
+      {"age_band": "child", "age": 7}
+    ],
+    "rooms": 1,
+    "hotel_class_min": 4,
+    "board_basis": "all_inclusive",
+    "budget": {
+      "amount_min": 8000,
+      "amount_max": 12000,
+      "currency": "AED",
+      "per": "total",
+      "is_flexible": true
+    },
+    "must_be_refundable": true
+  },
+  "max_results": 20,
+  "sort": "recommended",
+  "max_age_seconds": 900
+}

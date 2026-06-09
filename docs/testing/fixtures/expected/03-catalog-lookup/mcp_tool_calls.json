@@ -1,0 +1,101 @@
+[
+  {
+    "schema_version": "mcp_tool_call.v1",
+    "tool_call_id": "tc-gc-003-001",
+    "conversation_id": "conv-gc-003",
+    "turn_id": "t-003",
+    "audit_id": "audit-gc-003-001",
+    "tool_name": "search_hotels",
+    "tool_version": "v1",
+    "args_schema_ref": "catalog.json#/$defs/HotelSearchCriteria",
+    "result_schema_ref": "catalog.json#/$defs/CatalogSearchResponse",
+    "args": {
+      "destination": {"iata": "IST", "city": "Istanbul", "country_code": "TR"},
+      "check_in": "2026-10-23",
+      "check_out": "2026-10-26",
+      "travelers": [
+        {"age_band": "adult"},
+        {"age_band": "adult"}
+      ],
+      "rooms": 1,
+      "hotel_class_min": 4,
+      "board_basis": "all_inclusive",
+      "budget": {"amount_max": 6000, "currency": "AED", "per": "total"}
+    },
+    "result_summary": {
+      "offers_count": 2,
+      "served_from": "cache",
+      "warnings_count": 0,
+      "max_freshness_age_seconds": 3600
+    },
+    "result_ref": "fixture://catalog/search_hotels/gc-003-001",
+    "auth": {
+      "principal_kind": "service",
+      "principal_id": "agent-api",
+      "scopes": ["catalog.search"]
+    },
+    "status": "succeeded",
+    "started_at": "2026-06-03T12:01:11Z",
+    "completed_at": "2026-06-03T12:01:20Z",
+    "latency_ms": 9000,
+    "token_usage": {
+      "schema_version": "token_usage.v1",
+      "provider": "fixture",
+      "model_id": "fixture-deterministic-v1",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    "cost_usd": 0.0,
+    "metadata": {"idempotency_key": "ik-gc-003-001"}
+  },
+  {
+    "schema_version": "mcp_tool_call.v1",
+    "tool_call_id": "tc-gc-003-002",
+    "conversation_id": "conv-gc-003",
+    "turn_id": "t-003",
+    "audit_id": "audit-gc-003-002",
+    "tool_name": "search_flights",
+    "tool_version": "v1",
+    "args_schema_ref": "catalog.json#/$defs/FlightSearchCriteria",
+    "result_schema_ref": "catalog.json#/$defs/CatalogSearchResponse",
+    "args": {
+      "origin": {"iata": "DXB", "city": "Dubai", "country_code": "AE"},
+      "destination": {"iata": "IST", "city": "Istanbul", "country_code": "TR"},
+      "dates": {"earliest": "2026-10-23", "latest": "2026-10-26", "flexible_days": 0},
+      "is_round_trip": true,
+      "travelers": [
+        {"age_band": "adult"},
+        {"age_band": "adult"}
+      ],
+      "direct_only": false,
+      "budget": {"amount_max": 6000, "currency": "AED", "per": "total"}
+    },
+    "result_summary": {
+      "offers_count": 3,
+      "served_from": "live",
+      "warnings_count": 0,
+      "max_freshness_age_seconds": 120
+    },
+    "result_ref": "fixture://catalog/search_flights/gc-003-002",
+    "auth": {
+      "principal_kind": "service",
+      "principal_id": "agent-api",
+      "scopes": ["catalog.search"]
+    },
+    "status": "succeeded",
+    "started_at": "2026-06-03T12:01:12Z",
+    "completed_at": "2026-06-03T12:01:25Z",
+    "latency_ms": 13000,
+    "token_usage": {
+      "schema_version": "token_usage.v1",
+      "provider": "fixture",
+      "model_id": "fixture-deterministic-v1",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    "cost_usd": 0.0,
+    "metadata": {"idempotency_key": "ik-gc-003-002"}
+  }
+]

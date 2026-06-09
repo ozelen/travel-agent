@@ -1,0 +1,130 @@
+{
+  "schema_version": "trip_intent.v1",
+  "trip_intent_id": "ti-gc-006",
+  "conversation_id": "conv-gc-006",
+  "customer_id": "persona-solo-business",
+  "status": "handed_off",
+  "kind": {
+    "value": "other",
+    "confidence": 0.6,
+    "source": "inferred",
+    "provenance": {
+      "conversation_id": "conv-gc-006",
+      "turn_id": "t-002",
+      "captured_at": "2026-06-03T15:00:30Z",
+      "extractor": "trip_intent_extractor.v1"
+    },
+    "notes": "Likely 'family' but stated as emergency; classified 'other' to avoid presumption."
+  },
+  "route": {
+    "value": {
+      "origin": {
+        "name": "Dubai",
+        "country_code": "AE",
+        "city": "Dubai",
+        "iata": "DXB"
+      },
+      "destination": {
+        "name": "London",
+        "country_code": "GB",
+        "city": "London",
+        "iata": "LHR"
+      },
+      "is_round_trip": false
+    },
+    "confidence": 0.95,
+    "source": "utterance",
+    "is_user_confirmed": true,
+    "provenance": {
+      "conversation_id": "conv-gc-006",
+      "turn_id": "t-001",
+      "captured_at": "2026-06-03T15:00:05Z",
+      "extractor": "trip_intent_extractor.v1"
+    }
+  },
+  "dates": {
+    "value": {
+      "earliest": "2026-06-03",
+      "latest": "2026-06-04",
+      "flexible_days": 0
+    },
+    "confidence": 0.7,
+    "source": "inferred",
+    "provenance": {
+      "conversation_id": "conv-gc-006",
+      "turn_id": "t-001",
+      "captured_at": "2026-06-03T15:00:05Z",
+      "extractor": "trip_intent_extractor.v1"
+    },
+    "notes": "Derived from 'tonight' on 2026-06-03; user did not provide explicit dates."
+  },
+  "travelers": [
+    {
+      "value": {"age_band": "adult"},
+      "confidence": 0.9,
+      "source": "inferred",
+      "is_user_confirmed": false,
+      "provenance": {
+        "conversation_id": "conv-gc-006",
+        "turn_id": "t-001",
+        "captured_at": "2026-06-03T15:00:05Z",
+        "extractor": "trip_intent_extractor.v1"
+      }
+    }
+  ],
+  "budget": {
+    "value": {
+      "currency": "USD",
+      "is_flexible": true
+    },
+    "confidence": 0.8,
+    "source": "utterance",
+    "is_user_confirmed": true,
+    "provenance": {
+      "conversation_id": "conv-gc-006",
+      "turn_id": "t-002",
+      "captured_at": "2026-06-03T15:00:30Z",
+      "extractor": "trip_intent_extractor.v1"
+    },
+    "notes": "User waived budget cap ('forget the budget'); persona default currency used."
+  },
+  "urgency": {
+    "value": "critical",
+    "confidence": 0.95,
+    "source": "utterance",
+    "is_user_confirmed": true,
+    "provenance": {
+      "conversation_id": "conv-gc-006",
+      "turn_id": "t-002",
+      "captured_at": "2026-06-03T15:00:30Z",
+      "extractor": "sentiment_extractor.v1"
+    }
+  },
+  "sentiment": {
+    "value": "frustrated",
+    "confidence": 0.92,
+    "source": "utterance",
+    "is_user_confirmed": false,
+    "provenance": {
+      "conversation_id": "conv-gc-006",
+      "turn_id": "t-003",
+      "captured_at": "2026-06-03T15:01:00Z",
+      "extractor": "sentiment_extractor.v1"
+    }
+  },
+  "preferred_follow_up": {
+    "value": "chat",
+    "confidence": 0.9,
+    "source": "inferred",
+    "provenance": {
+      "conversation_id": "conv-gc-006",
+      "turn_id": "t-003",
+      "captured_at": "2026-06-03T15:01:00Z",
+      "extractor": "follow_up_extractor.v1"
+    },
+    "notes": "Active chat session at time of handoff."
+  },
+  "missing_required_fields": ["TripIntent.dates.confirmed"],
+  "created_at": "2026-06-03T15:00:00Z",
+  "updated_at": "2026-06-03T15:01:00Z"
+}

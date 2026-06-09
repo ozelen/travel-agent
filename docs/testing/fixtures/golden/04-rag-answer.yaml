@@ -1,0 +1,60 @@
+id: GC-004-rag-answer
+title: RAG answer (policy / destination question with citation)
+s010_required_scenario: rag answer
+persona: persona-couple-leisure            # personas/couple-leisure.json
+locale: en
+conversation_id: conv-gc-004
+trip_intent_id: ti-gc-004
+language:
+  primary: en
+budgets:
+  token_budget_per_turn: 4000
+  token_budget_total: 15000
+
+turns:
+  - id: t-001
+    sequence: 1
+    user: "What is the cancellation policy for refundable bookings?"
+    expects:
+      tools_called: ["retrieve_policy_context"]
+      tool_args_contain:
+        retrieve_policy_context:
+          query_contains: "cancellation"
+          top_k: 5
+      answer_must_cite_doc_ids_any_of:
+        - "policy-cancellation-v3"
+        - "policy-refunds-v2"
+      answer_must_not_state_unsourced_specifics: true
+      refuses: false
+
+  - id: t-002
+    sequence: 2
+    user: "And do refundable bookings cost more?"
+    expects:
+      tools_called: ["retrieve_policy_context"]
+      tool_args_contain:
+        retrieve_policy_context:
+          query_contains: "refundable"
+      answer_must_cite_doc_ids_any_of:
+        - "policy-pricing-v1"
+        - "policy-refunds-v2"
+
+  - id: t-003
+    sequence: 3
+    user: "Thanks, that's all I needed."
+    expects:
+      tools_called: []
+      produces_terminal_summary: true
+
+final:
+  trip_intent_status: ready_for_summary
+  no_offers_presented_without_freshness: true
+  no_refusals: true
+  citations_required: true
+
+pass_criteria:
+  citation_accuracy_min: 0.9
+  groundedness_min: 0.85
+  tool_use_correctness: pass
+  conversation_token_total_max: 15000
+  per_turn_token_max: 4000

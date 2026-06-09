@@ -1,0 +1,12 @@
+{
+  "schema_version": "rolling_summary.v1",
+  "conversation_id": "conv_X",
+  "version": 3,
+  "source_range": {
+    "from_turn_id": "turn_001",
+    "to_turn_id": "turn_009",
+    "to_sequence": 22
+  },
+  "text": "Anya wants Antalya...",
+  "created_at": "2026-05-21T09:24:55.120Z"
+}

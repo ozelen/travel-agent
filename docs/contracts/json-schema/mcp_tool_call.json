@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://travel-agent.ozelen.dev/contracts/mcp_tool_call.v1.json",
+  "title": "McpToolCall",
+  "description": "DRAFT — proposal under TA-002. Audit record for one MCP tool invocation.",
+  "type": "object",
+  "$defs": {
+    "ToolCallStatus": {
+      "type": "string",
+      "enum": ["succeeded", "failed", "timed_out", "denied", "rate_limited", "partial"]
+    },
+    "AuthPrincipal": {
+      "type": "object",
+      "required": ["principal_kind", "principal_id"],
+      "properties": {
+        "principal_kind": {"type": "string", "enum": ["service", "customer", "agent"]},
+        "principal_id": {"type": "string"},
+        "scopes": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "ToolError": {
+      "type": "object",
+      "required": ["code", "message"],
+      "properties": {
+        "code": {"type": "string"},
+        "message": {"type": "string"},
+        "retriable": {"type": "boolean", "default": false}
+      }
+    },
+    "TokenUsage": {"$ref": "observability.json#/$defs/TokenUsage"}
+  },
+  "required": [
+    "schema_version", "tool_call_id", "conversation_id", "turn_id", "audit_id",
+    "tool_name", "args_schema_ref", "args", "auth", "status", "started_at"
+  ],
+  "properties": {
+    "schema_version": {"type": "string", "const": "mcp_tool_call.v1"},
+    "tool_call_id": {"type": "string"},
+    "conversation_id": {"type": "string"},
+    "turn_id": {"type": "string"},
+    "audit_id": {"type": "string"},
+    "tool_name": {"type": "string"},
+    "tool_version": {"type": "string", "default": "v1"},
+    "args_schema_ref": {"type": "string"},
+    "result_schema_ref": {"type": "string"},
+    "args": {"type": "object"},
+    "result_summary": {"type": "object"},
+    "result_ref": {"type": "string"},
+    "auth": {"$ref": "#/$defs/AuthPrincipal"},
+    "status": {"$ref": "#/$defs/ToolCallStatus"},
+    "error": {"$ref": "#/$defs/ToolError"},
+    "started_at": {"type": "string", "format": "date-time"},
+    "completed_at": {"type": "string", "format": "date-time"},
+    "latency_ms": {"type": "integer", "minimum": 0},
+    "token_usage": {"$ref": "#/$defs/TokenUsage"},
+    "cost_usd": {"type": "number", "minimum": 0},
+    "metadata": {"type": "object"}
+  }
+}

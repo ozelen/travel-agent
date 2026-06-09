@@ -1,0 +1,51 @@
+{
+  "schema_version": "mcp_tool_call.v1",
+  "tool_call_id": "tc_01HF3QJ8N5P6Q7R8S9T0V1W2X3",
+  "conversation_id": "conv_01HF3QH7N1A2B3C4D5E6F7G8H9",
+  "turn_id": "turn_012",
+  "audit_id": "aud_01HF3QJ8N5P6Q7R8S9T0V1W2X4",
+  "tool_name": "catalog.search_hotels",
+  "tool_version": "v1",
+  "args_schema_ref": "https://travel-agent.ozelen.dev/contracts/catalog.v1.json#/$defs/CatalogSearchRequest",
+  "result_schema_ref": "https://travel-agent.ozelen.dev/contracts/catalog.v1.json#/$defs/CatalogSearchResponse",
+  "args": {
+    "product": "hotel",
+    "destination_catalog_ref": "loc_antalya_lara",
+    "check_in": "2026-08-12",
+    "check_out": "2026-08-22",
+    "travelers_count": 3,
+    "must_be_refundable": true
+  },
+  "result_summary": {
+    "status": "denied",
+    "offers_count": 0,
+    "served_from": null
+  },
+  "auth": {
+    "principal_kind": "service",
+    "principal_id": "svc_agent_api",
+    "scopes": ["catalog.read"]
+  },
+  "status": "denied",
+  "error": {
+    "code": "AUTH_INSUFFICIENT_SCOPE",
+    "message": "Tool requires scope 'catalog.write_quote' for refundable-only quoting; principal has 'catalog.read'.",
+    "retriable": false
+  },
+  "started_at": "2026-05-21T09:29:11.000Z",
+  "completed_at": "2026-05-21T09:29:11.085Z",
+  "latency_ms": 85,
+  "token_usage": {
+    "schema_version": "token_usage.v1",
+    "provider": "openai",
+    "model_id": "gpt-4o-mini-2024-07-18",
+    "input_tokens": 412,
+    "output_tokens": 18,
+    "cost_usd": 0.00007
+  },
+  "cost_usd": 0.00007,
+  "metadata": {
+    "trace_id": "trace_01HF3QJ8AB",
+    "retry_attempt": 0
+  }
+}

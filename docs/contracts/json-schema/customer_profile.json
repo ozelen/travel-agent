@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://travel-agent.ozelen.dev/contracts/customer_profile.v1.json",
+  "title": "CustomerProfile",
+  "description": "DRAFT — proposal under TA-002. Durable, multi-trip customer profile.",
+  "type": "object",
+  "$defs": {
+    "ConsentScope": {
+      "type": "string",
+      "enum": ["store_profile", "store_conversation", "marketing", "share_with_human_agent", "llm_processing"]
+    },
+    "ConsentRecord": {
+      "type": "object",
+      "required": ["scope", "granted", "granted_at"],
+      "properties": {
+        "scope": {"$ref": "#/$defs/ConsentScope"},
+        "granted": {"type": "boolean"},
+        "granted_at": {"type": "string", "format": "date-time"},
+        "expires_at": {"type": "string", "format": "date-time"},
+        "source_turn_id": {"type": "string"}
+      }
+    },
+    "HotelClass": {"type": "string", "enum": ["any", "budget", "mid", "upscale", "luxury"]},
+    "BoardBasis": {"type": "string", "enum": ["room_only", "breakfast", "half_board", "full_board", "all_inclusive"]},
+    "TravelPace": {"type": "string", "enum": ["relaxed", "balanced", "packed"]},
+    "PersistentPreferences": {
+      "type": "object",
+      "properties": {
+        "preferred_languages": {"type": "array", "items": {"type": "string"}},
+        "preferred_currency": {"type": "string"},
+        "preferred_hotel_class": {"$ref": "#/$defs/HotelClass"},
+        "preferred_board_basis": {"$ref": "#/$defs/BoardBasis"},
+        "preferred_airlines": {"type": "array", "items": {"type": "string"}},
+        "avoid_airlines": {"type": "array", "items": {"type": "string"}},
+        "prefers_direct_flights": {"type": "boolean"},
+        "typical_baggage": {"type": "string"},
+        "preferred_seat": {"type": "string"},
+        "travel_pace": {"$ref": "#/$defs/TravelPace"},
+        "activity_interests": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "Need": {
+      "type": "object",
+      "required": ["code"],
+      "properties": {
+        "code": {"type": "string"},
+        "notes": {"type": "string"}
+      }
+    },
+    "LoyaltyMembership": {
+      "type": "object",
+      "required": ["program"],
+      "properties": {
+        "program": {"type": "string"},
+        "tier": {"type": "string"},
+        "member_id_masked": {"type": "string"}
+      }
+    },
+    "ExtractedFact": {
+      "$ref": "extracted_fact.json#/$defs/ExtractedFact"
+    }
+  },
+  "type": "object",
+  "required": ["schema_version", "customer_id", "created_at", "updated_at"],
+  "properties": {
+    "schema_version": {"type": "string", "const": "customer_profile.v1"},
+    "customer_id": {"type": "string"},
+    "external_ids": {"type": "object", "additionalProperties": {"type": "string"}},
+    "display_name": {"$ref": "#/$defs/ExtractedFact"},
+    "given_name": {"$ref": "#/$defs/ExtractedFact"},
+    "family_name": {"$ref": "#/$defs/ExtractedFact"},
+    "email": {"$ref": "#/$defs/ExtractedFact"},
+    "phone_e164": {"$ref": "#/$defs/ExtractedFact"},
+    "date_of_birth": {"$ref": "#/$defs/ExtractedFact"},
+    "home_country": {"$ref": "#/$defs/ExtractedFact"},
+    "home_city": {"$ref": "#/$defs/ExtractedFact"},
+    "preferences": {"$ref": "#/$defs/ExtractedFact"},
+    "accessibility_needs": {"type": "array", "items": {"$ref": "#/$defs/ExtractedFact"}},
+    "dietary_needs": {"type": "array", "items": {"$ref": "#/$defs/ExtractedFact"}},
+    "medical_needs": {"type": "array", "items": {"$ref": "#/$defs/ExtractedFact"}},
+    "loyalty_memberships": {"type": "array", "items": {"$ref": "#/$defs/ExtractedFact"}},
+    "consents": {"type": "array", "items": {"$ref": "#/$defs/ConsentRecord"}},
+    "created_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"},
+    "last_seen_at": {"type": "string", "format": "date-time"},
+    "redacted": {"type": "boolean", "default": false},
+    "redacted_at": {"type": "string", "format": "date-time"}
+  }
+}

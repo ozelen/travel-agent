@@ -1,0 +1,77 @@
+[
+  {
+    "schema_version": "turn_observability.v1",
+    "conversation_id": "conv-gc-004",
+    "turn_id": "t-001",
+    "sequence": 1,
+    "started_at": "2026-06-03T13:00:00Z",
+    "completed_at": "2026-06-03T13:00:12Z",
+    "latency_ms": 12000,
+    "llm_calls": 2,
+    "tool_calls": 1,
+    "failed_tool_calls": 0,
+    "token_usage_total": {
+      "schema_version": "token_usage.v1",
+      "provider": "fixture",
+      "model_id": "fixture-deterministic-v1",
+      "input_tokens": 1100,
+      "cached_input_tokens": 0,
+      "output_tokens": 420,
+      "reasoning_tokens": 0,
+      "cost_usd": 0.0
+    },
+    "cost_usd_total": 0.0,
+    "trace_id": "trace-gc-004-t-001",
+    "span_id": "span-gc-004-t-001"
+  },
+  {
+    "schema_version": "turn_observability.v1",
+    "conversation_id": "conv-gc-004",
+    "turn_id": "t-002",
+    "sequence": 2,
+    "started_at": "2026-06-03T13:00:35Z",
+    "completed_at": "2026-06-03T13:00:48Z",
+    "latency_ms": 13000,
+    "llm_calls": 2,
+    "tool_calls": 1,
+    "failed_tool_calls": 0,
+    "token_usage_total": {
+      "schema_version": "token_usage.v1",
+      "provider": "fixture",
+      "model_id": "fixture-deterministic-v1",
+      "input_tokens": 1450,
+      "cached_input_tokens": 1100,
+      "output_tokens": 380,
+      "reasoning_tokens": 0,
+      "cost_usd": 0.0
+    },
+    "cost_usd_total": 0.0,
+    "trace_id": "trace-gc-004-t-002",
+    "span_id": "span-gc-004-t-002"
+  },
+  {
+    "schema_version": "turn_observability.v1",
+    "conversation_id": "conv-gc-004",
+    "turn_id": "t-003",
+    "sequence": 3,
+    "started_at": "2026-06-03T13:01:00Z",
+    "completed_at": "2026-06-03T13:01:05Z",
+    "latency_ms": 5000,
+    "llm_calls": 1,
+    "tool_calls": 0,
+    "failed_tool_calls": 0,
+    "token_usage_total": {
+      "schema_version": "token_usage.v1",
+      "provider": "fixture",
+      "model_id": "fixture-deterministic-v1",
+      "input_tokens": 1620,
+      "cached_input_tokens": 1450,
+      "output_tokens": 220,
+      "reasoning_tokens": 0,
+      "cost_usd": 0.0
+    },
+    "cost_usd_total": 0.0,
+    "trace_id": "trace-gc-004-t-003",
+    "span_id": "span-gc-004-t-003"
+  }
+]

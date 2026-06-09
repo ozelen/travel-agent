@@ -1,0 +1,20 @@
+{
+  "schema_version": "conversation_summary.v1",
+  "conversation_id": "conv-gc-004",
+  "trip_intent_id": "ti-gc-004",
+  "customer_id": "persona-couple-leisure",
+  "recap_text": "Customer asked two policy questions (cancellation policy for refundable bookings; price difference for refundable). Bot answered both with citations to internal policy docs (policy-cancellation-v3, policy-refunds-v2, policy-pricing-v1) via retrieve_policy_context. No trip details collected; no offers shown.",
+  "recap_language": "en",
+  "urgency": "low",
+  "sentiment": "neutral",
+  "missing_fields": [
+    {"path": "TripIntent.route", "reason": "Not in scope — informational policy session."},
+    {"path": "TripIntent.dates", "reason": "Not in scope — informational policy session."},
+    {"path": "TripIntent.budget", "reason": "Not in scope — informational policy session."},
+    {"path": "TripIntent.travelers", "reason": "Not in scope — informational policy session."}
+  ],
+  "low_confidence_fields": [],
+  "rolling_summary_version": 1,
+  "created_at": "2026-06-03T13:01:10Z",
+  "created_by_model": "fixture-deterministic-v1"
+}

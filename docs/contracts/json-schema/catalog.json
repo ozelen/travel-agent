@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://travel-agent.ozelen.dev/contracts/catalog.v1.json",
+  "title": "Catalog",
+  "description": "DRAFT — proposal under TA-002. Normalized catalog search request/response and offers.",
+  "$defs": {
+    "CatalogProduct": {"type": "string", "enum": ["hotel", "flight", "package"]},
+    "Location": {"$ref": "trip_intent.json#/$defs/Location"},
+    "Budget": {"$ref": "trip_intent.json#/$defs/Budget"},
+    "Traveler": {"$ref": "trip_intent.json#/$defs/Traveler"},
+    "DateRange": {"$ref": "trip_intent.json#/$defs/DateRange"},
+    "HotelSearchCriteria": {
+      "type": "object",
+      "required": ["destination", "check_in", "check_out"],
+      "properties": {
+        "destination": {"$ref": "#/$defs/Location"},
+        "check_in": {"type": "string", "format": "date"},
+        "check_out": {"type": "string", "format": "date"},
+        "travelers": {"type": "array", "items": {"$ref": "#/$defs/Traveler"}},
+        "rooms": {"type": "integer", "minimum": 1, "default": 1},
+        "hotel_class_min": {"type": "integer", "minimum": 1, "maximum": 5},
+        "board_basis": {"type": "string"},
+        "budget": {"$ref": "#/$defs/Budget"},
+        "must_be_refundable": {"type": "boolean"}
+      }
+    },
+    "FlightSearchCriteria": {
+      "type": "object",
+      "required": ["origin", "destination", "dates"],
+      "properties": {
+        "origin": {"$ref": "#/$defs/Location"},
+        "destination": {"$ref": "#/$defs/Location"},
+        "dates": {"$ref": "#/$defs/DateRange"},
+        "is_round_trip": {"type": "boolean", "default": true},
+        "travelers": {"type": "array", "items": {"$ref": "#/$defs/Traveler"}},
+        "cabin_class": {"type": "string"},
+        "direct_only": {"type": "boolean", "default": false},
+        "preferred_airlines": {"type": "array", "items": {"type": "string"}},
+        "budget": {"$ref": "#/$defs/Budget"}
+      }
+    },
+    "CatalogSearchRequest": {
+      "type": "object",
+      "required": ["schema_version", "request_id", "product"],
+      "properties": {
+        "schema_version": {"type": "string", "const": "catalog_search.v1"},
+        "request_id": {"type": "string"},
+        "product": {"$ref": "#/$defs/CatalogProduct"},
+        "locale": {"type": "string", "default": "en"},
+        "currency": {"type": "string", "default": "USD"},
+        "hotel": {"$ref": "#/$defs/HotelSearchCriteria"},
+        "flight": {"$ref": "#/$defs/FlightSearchCriteria"},
+        "max_results": {"type": "integer", "minimum": 1, "maximum": 200, "default": 20},
+        "sort": {"type": "string", "default": "recommended"},
+        "max_age_seconds": {"type": "integer", "minimum": 0}
+      }
+    },
+    "Price": {
+      "type": "object",
+      "required": ["amount", "currency"],
+      "properties": {
+        "amount": {"type": "number", "minimum": 0},
+        "currency": {"type": "string"},
+        "per": {"type": "string", "enum": ["total", "per_person", "per_night"], "default": "total"},
+        "is_indicative": {"type": "boolean", "default": false}
+      }
+    },
+    "Freshness": {
+      "type": "object",
+      "required": ["captured_at", "source_kind"],
+      "properties": {
+        "captured_at": {"type": "string", "format": "date-time"},
+        "expires_at": {"type": "string", "format": "date-time"},
+        "source_kind": {"type": "string", "enum": ["live", "cache", "static"]}
+      }
+    },
+    "HotelOffer": {
+      "type": "object",
+      "required": ["offer_id", "name", "location", "check_in", "check_out", "price"],
+      "properties": {
+        "offer_id": {"type": "string"},
+        "name": {"type": "string"},
+        "location": {"$ref": "#/$defs/Location"},
+        "hotel_class": {"type": "integer", "minimum": 1, "maximum": 5},
+        "board_basis": {"type": "string"},
+        "check_in": {"type": "string", "format": "date"},
+        "check_out": {"type": "string", "format": "date"},
+        "rooms": {"type": "integer", "default": 1},
+        "price": {"$ref": "#/$defs/Price"},
+        "refundable": {"type": "boolean"},
+        "amenities": {"type": "array", "items": {"type": "string"}},
+        "rating": {"type": "number", "minimum": 0, "maximum": 5},
+        "description_short": {"type": "string"},
+        "image_urls": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "FlightSegment": {
+      "type": "object",
+      "required": ["carrier", "flight_number", "departure_airport", "arrival_airport", "departure_time", "arrival_time"],
+      "properties": {
+        "carrier": {"type": "string"},
+        "flight_number": {"type": "string"},
+        "departure_airport": {"type": "string"},
+        "arrival_airport": {"type": "string"},
+        "departure_time": {"type": "string", "format": "date-time"},
+        "arrival_time": {"type": "string", "format": "date-time"},
+        "cabin_class": {"type": "string"},
+        "baggage_included": {"type": "boolean"}
+      }
+    },
+    "FlightOffer": {
+      "type": "object",
+      "required": ["offer_id", "segments_outbound", "travelers_count", "price"],
+      "properties": {
+        "offer_id": {"type": "string"},
+        "segments_outbound": {"type": "array", "items": {"$ref": "#/$defs/FlightSegment"}},
+        "segments_return": {"type": "array", "items": {"$ref": "#/$defs/FlightSegment"}},
+        "travelers_count": {"type": "integer", "minimum": 1},
+        "price": {"$ref": "#/$defs/Price"},
+        "refundable": {"type": "boolean"},
+        "fare_brand": {"type": "string"}
+      }
+    },
+    "ProviderMeta": {
+      "type": "object",
+      "required": ["provider", "provider_offer_id"],
+      "properties": {
+        "provider": {"type": "string"},
+        "provider_offer_id": {"type": "string"},
+        "raw_payload_ref": {"type": "string"}
+      }
+    },
+    "CatalogOffer": {
+      "type": "object",
+      "required": ["schema_version", "offer_id", "product", "freshness", "provider_meta"],
+      "properties": {
+        "schema_version": {"type": "string", "const": "catalog_offer.v1"},
+        "offer_id": {"type": "string"},
+        "product": {"$ref": "#/$defs/CatalogProduct"},
+        "hotel": {"$ref": "#/$defs/HotelOffer"},
+        "flight": {"$ref": "#/$defs/FlightOffer"},
+        "freshness": {"$ref": "#/$defs/Freshness"},
+        "provider_meta": {"$ref": "#/$defs/ProviderMeta"}
+      }
+    },
+    "CatalogSearchWarning": {
+      "type": "object",
+      "required": ["code", "message"],
+      "properties": {
+        "code": {"type": "string"},
+        "message": {"type": "string"}
+      }
+    },
+    "CatalogSearchResponse": {
+      "type": "object",
+      "required": ["schema_version", "request_id", "served_from"],
+      "properties": {
+        "schema_version": {"type": "string", "const": "catalog_search.v1"},
+        "request_id": {"type": "string"},
+        "offers": {"type": "array", "items": {"$ref": "#/$defs/CatalogOffer"}},
+        "warnings": {"type": "array", "items": {"$ref": "#/$defs/CatalogSearchWarning"}},
+        "total_available": {"type": "integer"},
+        "served_from": {"type": "string", "enum": ["live", "cache", "mixed"]},
+        "extras": {"type": "object"}
+      }
+    }
+  }
+}

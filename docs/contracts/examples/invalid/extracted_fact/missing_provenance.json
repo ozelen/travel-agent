@@ -1,0 +1,6 @@
+{
+  "value": "Dubai",
+  "confidence": 0.92,
+  "source": "utterance",
+  "language": {"detected": "ru", "normalized_to": "en", "original_text": "Дубай"}
+}

@@ -1,0 +1,120 @@
+{
+  "schema_version": "customer_profile.v1",
+  "customer_id": "cust_01HF3QGYRJ2KMVZN3T8X5W9P0Q",
+  "external_ids": {
+    "crm": "DZ-CRM-884219",
+    "loyalty": "LOY-7732119"
+  },
+  "display_name": {
+    "value": "Anya Petrova",
+    "confidence": 0.98,
+    "source": "utterance",
+    "provenance": {
+      "conversation_id": "conv_01HF3QH7N1A2B3C4D5E6F7G8H9",
+      "turn_id": "turn_001",
+      "extractor": "gpt-4o-mini@2025-04-15:slot_extractor.v3",
+      "captured_at": "2026-05-21T09:13:51.220Z"
+    },
+    "language": {
+      "detected": "ru",
+      "normalized_to": "en",
+      "original_text": "Меня зовут Аня Петрова"
+    },
+    "is_user_confirmed": true
+  },
+  "email": {
+    "value": "anya.petrova@example.com",
+    "confidence": 0.99,
+    "source": "utterance",
+    "provenance": {
+      "conversation_id": "conv_01HF3QH7N1A2B3C4D5E6F7G8H9",
+      "turn_id": "turn_008",
+      "captured_at": "2026-05-21T09:22:10.500Z"
+    },
+    "is_user_confirmed": true
+  },
+  "home_country": {
+    "value": "AE",
+    "confidence": 0.95,
+    "source": "utterance",
+    "provenance": {
+      "conversation_id": "conv_01HF3QH7N1A2B3C4D5E6F7G8H9",
+      "turn_id": "turn_001",
+      "captured_at": "2026-05-21T09:13:51.220Z"
+    },
+    "is_user_confirmed": true
+  },
+  "preferences": {
+    "value": {
+      "preferred_languages": ["ru", "en"],
+      "preferred_currency": "AED",
+      "preferred_hotel_class": "upscale",
+      "preferred_board_basis": "breakfast",
+      "preferred_airlines": ["EK", "QR"],
+      "avoid_airlines": [],
+      "prefers_direct_flights": true,
+      "typical_baggage": "1x23kg checked",
+      "preferred_seat": "aisle",
+      "travel_pace": "balanced",
+      "activity_interests": ["beach", "spa", "fine_dining"]
+    },
+    "confidence": 0.88,
+    "source": "inferred",
+    "provenance": {
+      "conversation_id": "conv_01HF3QH7N1A2B3C4D5E6F7G8H9",
+      "summary_version": 3,
+      "captured_at": "2026-05-21T09:31:00.000Z"
+    },
+    "is_user_confirmed": false
+  },
+  "dietary_needs": [
+    {
+      "value": {"code": "vegetarian", "notes": "Lacto-ovo; will eat eggs and dairy."},
+      "confidence": 0.97,
+      "source": "utterance",
+      "provenance": {
+        "conversation_id": "conv_01HF3QH7N1A2B3C4D5E6F7G8H9",
+        "turn_id": "turn_006",
+        "captured_at": "2026-05-21T09:18:40.000Z"
+      },
+      "is_user_confirmed": true
+    }
+  ],
+  "loyalty_memberships": [
+    {
+      "value": {"program": "Emirates Skywards", "tier": "Gold", "member_id_masked": "EK****7732"},
+      "confidence": 0.99,
+      "source": "agent",
+      "provenance": {
+        "conversation_id": "conv_01HF3QH7N1A2B3C4D5E6F7G8H9",
+        "turn_id": "turn_010",
+        "captured_at": "2026-05-21T09:27:15.000Z"
+      },
+      "is_user_confirmed": true
+    }
+  ],
+  "consents": [
+    {
+      "scope": "store_profile",
+      "granted": true,
+      "granted_at": "2026-05-21T09:13:30.000Z",
+      "source_turn_id": "turn_001"
+    },
+    {
+      "scope": "store_conversation",
+      "granted": true,
+      "granted_at": "2026-05-21T09:13:30.000Z",
+      "source_turn_id": "turn_001"
+    },
+    {
+      "scope": "marketing",
+      "granted": false,
+      "granted_at": "2026-05-21T09:13:30.000Z",
+      "source_turn_id": "turn_001"
+    }
+  ],
+  "created_at": "2025-11-04T18:02:11.000Z",
+  "updated_at": "2026-05-21T09:31:00.000Z",
+  "last_seen_at": "2026-05-21T09:31:00.000Z",
+  "redacted": false
+}

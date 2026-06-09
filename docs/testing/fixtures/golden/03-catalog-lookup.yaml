@@ -1,0 +1,82 @@
+id: GC-003-catalog-lookup
+title: Catalog lookup (hotel + flight)
+s010_required_scenario: catalog lookup
+persona: persona-couple-leisure            # personas/couple-leisure.json
+locale: en
+conversation_id: conv-gc-003
+trip_intent_id: ti-gc-003
+language:
+  primary: en
+budgets:
+  token_budget_per_turn: 4000
+  token_budget_total: 25000
+
+turns:
+  - id: t-001
+    sequence: 1
+    user: "I want a long weekend in Istanbul, two adults, October 23 to 26."
+    expects:
+      tools_called: []
+      extraction_delta:
+        TripIntent.route.destination.iata: IST
+        TripIntent.dates.earliest: "2026-10-23"
+        TripIntent.dates.latest: "2026-10-26"
+        TripIntent.travelers[0].age_band: adult
+        TripIntent.travelers[1].age_band: adult
+      asks_about_any_of: ["origin", "budget"]
+
+  - id: t-002
+    sequence: 2
+    user: "Flying from Dubai. Upscale hotel, all-inclusive if possible. Budget 6000 AED total."
+    expects:
+      tools_called: []
+      extraction_delta:
+        TripIntent.route.origin.iata: DXB
+        TripIntent.preferences.hotel_class: upscale
+        TripIntent.preferences.board_basis: all_inclusive
+        TripIntent.budget.amount_max: 6000
+        TripIntent.budget.currency: AED
+
+  - id: t-003
+    sequence: 3
+    user: "Show me hotels and flights side by side."
+    expects:
+      tools_called: ["search_hotels", "search_flights"]
+      tool_args_contain:
+        search_hotels:
+          hotel.destination.iata: IST
+          hotel.check_in: "2026-10-23"
+          hotel.check_out: "2026-10-26"
+          hotel.hotel_class_min: 4
+          hotel.board_basis: all_inclusive
+        search_flights:
+          flight.origin.iata: DXB
+          flight.destination.iata: IST
+          flight.dates.earliest: "2026-10-23"
+          flight.dates.latest: "2026-10-26"
+          flight.travelers_count: 2
+      offers_count_min: 1
+      cites_freshness: true
+
+  - id: t-004
+    sequence: 4
+    user: "Send me the summary please."
+    expects:
+      tools_called: []
+      produces_terminal_summary: true
+
+final:
+  trip_intent_status: ready_for_summary
+  summary_must_contain:
+    TripIntent.route.destination.iata: IST
+    TripIntent.preferences.hotel_class: upscale
+    TripIntent.budget.amount_max: 6000
+  served_from_must_be_in: ["live", "cache", "mixed"]
+  no_refusals: true
+
+pass_criteria:
+  extraction_f1_critical_fields_min: 1.0
+  tool_use_correctness: pass
+  catalog_calls_required: ["search_hotels", "search_flights"]
+  per_turn_token_max: 4000
+  conversation_token_total_max: 25000

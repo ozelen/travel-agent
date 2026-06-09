@@ -1,0 +1,194 @@
+{
+  "schema_version": "trip_intent.v1",
+  "trip_intent_id": "ti_01HF3QHD8V2QY3R5N7P0X1Z2K4",
+  "conversation_id": "conv_01HF3QH7N1A2B3C4D5E6F7G8H9",
+  "customer_id": "cust_01HF3QGYRJ2KMVZN3T8X5W9P0Q",
+  "kind": {
+    "value": "family",
+    "confidence": 0.86,
+    "source": "inferred",
+    "provenance": {
+      "conversation_id": "conv_01HF3QH7N1A2B3C4D5E6F7G8H9",
+      "turn_id": "turn_003",
+      "captured_at": "2026-05-21T09:15:20.000Z"
+    },
+    "is_user_confirmed": false
+  },
+  "route": {
+    "value": {
+      "origin": {"name": "Dubai", "country_code": "AE", "city": "Dubai", "iata": "DXB"},
+      "destination": {"name": "Antalya", "country_code": "TR", "city": "Antalya", "iata": "AYT"},
+      "is_round_trip": true
+    },
+    "confidence": 0.93,
+    "source": "utterance",
+    "provenance": {
+      "conversation_id": "conv_01HF3QH7N1A2B3C4D5E6F7G8H9",
+      "turn_id": "turn_002",
+      "captured_at": "2026-05-21T09:14:02.180Z"
+    },
+    "language": {
+      "detected": "ru",
+      "normalized_to": "en",
+      "original_text": "Из Дубая в Анталию"
+    },
+    "is_user_confirmed": true
+  },
+  "dates": {
+    "value": {
+      "earliest": "2026-08-12",
+      "latest": "2026-08-22",
+      "flexible_days": 2
+    },
+    "confidence": 0.41,
+    "source": "inferred",
+    "provenance": {
+      "conversation_id": "conv_01HF3QH7N1A2B3C4D5E6F7G8H9",
+      "turn_id": "turn_004",
+      "captured_at": "2026-05-21T09:16:48.910Z"
+    },
+    "language": {
+      "detected": "ar",
+      "normalized_to": "en",
+      "original_text": "ربما في منتصف أغسطس لمدة عشرة أيام"
+    },
+    "is_user_confirmed": false,
+    "notes": "Low confidence — needs explicit confirmation."
+  },
+  "travelers": [
+    {
+      "value": {"age_band": "adult", "age": 34},
+      "confidence": 0.95,
+      "source": "utterance",
+      "provenance": {
+        "conversation_id": "conv_01HF3QH7N1A2B3C4D5E6F7G8H9",
+        "turn_id": "turn_003",
+        "captured_at": "2026-05-21T09:15:20.000Z"
+      },
+      "is_user_confirmed": true
+    },
+    {
+      "value": {"age_band": "adult", "age": 36},
+      "confidence": 0.95,
+      "source": "utterance",
+      "provenance": {
+        "conversation_id": "conv_01HF3QH7N1A2B3C4D5E6F7G8H9",
+        "turn_id": "turn_003",
+        "captured_at": "2026-05-21T09:15:20.000Z"
+      },
+      "is_user_confirmed": true
+    },
+    {
+      "value": {"age_band": "child", "age": 7, "notes": "Will need a child meal."},
+      "confidence": 0.9,
+      "source": "utterance",
+      "provenance": {
+        "conversation_id": "conv_01HF3QH7N1A2B3C4D5E6F7G8H9",
+        "turn_id": "turn_003",
+        "captured_at": "2026-05-21T09:15:20.000Z"
+      },
+      "is_user_confirmed": true
+    }
+  ],
+  "rooms": {
+    "value": 1,
+    "confidence": 0.8,
+    "source": "inferred",
+    "provenance": {
+      "conversation_id": "conv_01HF3QH7N1A2B3C4D5E6F7G8H9",
+      "captured_at": "2026-05-21T09:17:00.000Z"
+    }
+  },
+  "budget": {
+    "value": {
+      "amount_min": 8000,
+      "amount_max": 12000,
+      "currency": "AED",
+      "per": "total",
+      "is_flexible": true
+    },
+    "confidence": 0.78,
+    "source": "utterance",
+    "provenance": {
+      "conversation_id": "conv_01HF3QH7N1A2B3C4D5E6F7G8H9",
+      "turn_id": "turn_005",
+      "captured_at": "2026-05-21T09:17:30.000Z"
+    },
+    "language": {
+      "detected": "ru",
+      "normalized_to": "en",
+      "original_text": "Бюджет где-то 8-12 тысяч дирхамов на всех"
+    },
+    "is_user_confirmed": true
+  },
+  "preferences": {
+    "value": {
+      "hotel_class": "4-5",
+      "board_basis": "all_inclusive",
+      "direct_flights_only": true,
+      "preferred_airlines": ["EK"],
+      "activity_interests": ["beach", "kid_friendly"],
+      "pace": "relaxed",
+      "location_in_destination": "Lara beach area"
+    },
+    "confidence": 0.83,
+    "source": "utterance",
+    "provenance": {
+      "conversation_id": "conv_01HF3QH7N1A2B3C4D5E6F7G8H9",
+      "turn_id": "turn_007",
+      "captured_at": "2026-05-21T09:20:11.000Z"
+    },
+    "is_user_confirmed": true
+  },
+  "constraints": {
+    "value": {
+      "passport_validity_months": 6,
+      "accepted_payment_methods": ["credit_card", "wire"],
+      "religious": ["halal_food_available"],
+      "family": ["child_pool", "child_menu"],
+      "must_be_refundable": true,
+      "language_needs": ["ru", "en"]
+    },
+    "confidence": 0.81,
+    "source": "utterance",
+    "provenance": {
+      "conversation_id": "conv_01HF3QH7N1A2B3C4D5E6F7G8H9",
+      "turn_id": "turn_009",
+      "captured_at": "2026-05-21T09:23:40.000Z"
+    },
+    "is_user_confirmed": true
+  },
+  "urgency": {
+    "value": "medium",
+    "confidence": 0.7,
+    "source": "inferred",
+    "provenance": {
+      "conversation_id": "conv_01HF3QH7N1A2B3C4D5E6F7G8H9",
+      "captured_at": "2026-05-21T09:24:00.000Z"
+    }
+  },
+  "sentiment": {
+    "value": "positive",
+    "confidence": 0.74,
+    "source": "inferred",
+    "provenance": {
+      "conversation_id": "conv_01HF3QH7N1A2B3C4D5E6F7G8H9",
+      "captured_at": "2026-05-21T09:24:00.000Z"
+    }
+  },
+  "preferred_follow_up": {
+    "value": "whatsapp",
+    "confidence": 0.9,
+    "source": "utterance",
+    "provenance": {
+      "conversation_id": "conv_01HF3QH7N1A2B3C4D5E6F7G8H9",
+      "turn_id": "turn_011",
+      "captured_at": "2026-05-21T09:28:00.000Z"
+    },
+    "is_user_confirmed": true
+  },
+  "status": "ready_for_summary",
+  "missing_required_fields": [],
+  "created_at": "2026-05-21T09:13:55.000Z",
+  "updated_at": "2026-05-21T09:31:00.000Z"
+}

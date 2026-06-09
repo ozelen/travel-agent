@@ -1,0 +1,178 @@
+{
+  "_embedded": {
+    "hotels": [
+      {
+        "_links": {
+          "self": {
+            "href": "http://fake-irix:9090/mapping/v1/hotels/1134022/details"
+          }
+        },
+        "address": "",
+        "city": {
+          "countryId": 1,
+          "id": 1,
+          "name": "BAGHDAD"
+        },
+        "country": {
+          "id": 1,
+          "iso": "IQ",
+          "name": "Iraq"
+        },
+        "email": "",
+        "fax": "",
+        "geolocation": {
+          "latitude": null,
+          "longitude": null
+        },
+        "id": 1134022,
+        "name": " BILITOM HOTEL",
+        "recommended": false,
+        "specialDeal": false,
+        "stars": 4,
+        "telephone": "",
+        "zipCode": ""
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "http://fake-irix:9090/mapping/v1/hotels/1134024/details"
+          }
+        },
+        "address": "",
+        "city": {
+          "countryId": 1,
+          "id": 1,
+          "name": "BAGHDAD"
+        },
+        "country": {
+          "id": 1,
+          "iso": "IQ",
+          "name": "Iraq"
+        },
+        "email": "",
+        "fax": "",
+        "geolocation": {
+          "latitude": null,
+          "longitude": null
+        },
+        "id": 1134024,
+        "name": " THE TAJ BOUTIQUE HOTEL",
+        "recommended": false,
+        "specialDeal": false,
+        "stars": 4,
+        "telephone": "",
+        "zipCode": ""
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "http://fake-irix:9090/mapping/v1/hotels/429190/details"
+          },
+          "type": {
+            "href": "http://fake-irix:9090/mapping/v1/hotels/types/465625495"
+          }
+        },
+        "address": "Cal\u00e7ada da Encarna\u00e7\u00e3o, Res. Encarna\u00e7\u00e3o apartamento 4E, 9050-023, Funchal, Madeira Region",
+        "city": {
+          "countryId": 175,
+          "id": 12753,
+          "name": "CALHETA (MADEIRA ISLAND)"
+        },
+        "country": {
+          "id": 175,
+          "iso": "PT",
+          "name": "Portugal"
+        },
+        "email": null,
+        "fax": "351-291-613439",
+        "geolocation": {
+          "latitude": 32.652862,
+          "longitude": -16.908336
+        },
+        "id": 429190,
+        "name": "! YOUR HOME IN MADEIRA II",
+        "recommended": false,
+        "specialDeal": false,
+        "stars": 3,
+        "telephone": null,
+        "zipCode": null
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "http://fake-irix:9090/mapping/v1/hotels/169978/details"
+          },
+          "type": {
+            "href": "http://fake-irix:9090/mapping/v1/hotels/types/465625495"
+          }
+        },
+        "address": "4375 Northlands Blvd 9, V0N 1B4, Whistler, BC",
+        "city": {
+          "countryId": 38,
+          "id": 54578,
+          "name": "WHISTLER, BC"
+        },
+        "country": {
+          "id": 38,
+          "iso": "CA",
+          "name": "Canada"
+        },
+        "email": null,
+        "fax": null,
+        "geolocation": {
+          "latitude": 50.119775,
+          "longitude": -122.959115
+        },
+        "id": 169978,
+        "name": "#09 VALHALLA",
+        "recommended": false,
+        "specialDeal": false,
+        "stars": 3,
+        "telephone": null,
+        "zipCode": null
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "http://fake-irix:9090/mapping/v1/hotels/543064/details"
+          },
+          "type": {
+            "href": "http://fake-irix:9090/mapping/v1/hotels/types/465625495"
+          }
+        },
+        "address": null,
+        "city": {
+          "countryId": 226,
+          "id": 7428,
+          "name": "ABERFELDY"
+        },
+        "country": {
+          "id": 226,
+          "iso": "GB",
+          "name": "United Kingdom"
+        },
+        "email": null,
+        "fax": null,
+        "geolocation": {
+          "latitude": null,
+          "longitude": null
+        },
+        "id": 543064,
+        "name": "#1 LAWERS VIEW - PF, HT",
+        "recommended": false,
+        "specialDeal": false,
+        "stars": 3,
+        "telephone": null,
+        "zipCode": null
+      }
+    ]
+  },
+  "_links": {
+    "self": {
+      "href": "http://fake-irix:9090/mapping/v1/hotels?perPage=5&page=1"
+    }
+  },
+  "_page": 1,
+  "_page_count": 1,
+  "_total_items": 5
+}

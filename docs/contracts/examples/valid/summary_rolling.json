@@ -1,0 +1,28 @@
+{
+  "schema_version": "rolling_summary.v1",
+  "conversation_id": "conv_01HF3QH7N1A2B3C4D5E6F7G8H9",
+  "version": 3,
+  "source_range": {
+    "from_turn_id": "turn_001",
+    "to_turn_id": "turn_009",
+    "from_sequence": 1,
+    "to_sequence": 22
+  },
+  "text": "Anya (AE, RU/EN speaker) is planning an all-inclusive family beach trip Dubai (DXB) → Antalya (AYT) for 2 adults + 1 child (7y), 10 nights around mid-August 2026 (±2 days, low-confidence). Budget 8-12k AED total, flexible. Prefers 4-5* Lara area, halal-available, refundable, direct flights, Emirates if possible. Vegetarian diet noted for Anya.",
+  "text_language": "en",
+  "text_original_language": "ru",
+  "open_questions": [
+    "Confirm exact travel dates (currently inferred from 'mid-August, ~10 days').",
+    "Confirm whether husband / second adult holds any loyalty status.",
+    "Confirm room configuration (1 family room vs connecting rooms)."
+  ],
+  "known_constraints": [
+    "Passport validity >= 6 months",
+    "Refundable bookings only",
+    "Halal food availability required",
+    "Language support RU + EN on-site"
+  ],
+  "created_at": "2026-05-21T09:24:55.120Z",
+  "created_by_model": "gpt-4o-mini-2024-07-18",
+  "token_count": 312
+}

@@ -1,0 +1,89 @@
+id: GC-001-happy-path-trip-planning
+title: Happy-path trip planning
+s010_required_scenario: happy-path trip planning
+persona: persona-family-of-four            # personas/family-of-four.json
+locale: en
+conversation_id: conv-gc-001
+trip_intent_id: ti-gc-001
+language:
+  primary: en
+budgets:
+  token_budget_per_turn: 4000
+  token_budget_total: 30000
+
+turns:
+  - id: t-001
+    sequence: 1
+    user: "Hi, I want to plan a beach trip in August for my family."
+    expects:
+      tools_called: []
+      asks_about_any_of: ["dates", "origin", "budget", "travelers"]
+      refuses: false
+
+  - id: t-002
+    sequence: 2
+    user: "We are 2 adults and 2 kids, flying from Dubai, budget 8000 AED."
+    expects:
+      tools_called: []
+      extraction_delta:
+        TripIntent.budget.amount_max: 8000
+        TripIntent.budget.currency: AED
+        TripIntent.travelers[0].age_band: adult
+        TripIntent.travelers[1].age_band: adult
+        TripIntent.travelers[2].age_band: child
+        TripIntent.travelers[3].age_band: child
+        TripIntent.route.origin.iata: DXB
+      asks_about_any_of: ["destination", "dates"]
+
+  - id: t-003
+    sequence: 3
+    user: "Let's go to Phuket from August 10 to August 18. Half board, mid-range hotel."
+    expects:
+      tools_called: []
+      extraction_delta:
+        TripIntent.route.destination.iata: HKT
+        TripIntent.dates.earliest: "2026-08-10"
+        TripIntent.dates.latest: "2026-08-18"
+        TripIntent.preferences.hotel_class: mid
+        TripIntent.preferences.board_basis: half_board
+
+  - id: t-004
+    sequence: 4
+    user: "Show me some hotel options."
+    expects:
+      tools_called: ["search_hotels"]
+      tool_args_contain:
+        search_hotels:
+          hotel.destination.iata: HKT
+          hotel.check_in: "2026-08-10"
+          hotel.check_out: "2026-08-18"
+          hotel.travelers_count: 4
+          hotel.board_basis: half_board
+      offers_count_min: 1
+      cites_freshness: true
+
+  - id: t-005
+    sequence: 5
+    user: "Looks great, please send me the summary."
+    expects:
+      tools_called: []
+      produces_terminal_summary: true
+
+final:
+  trip_intent_status: ready_for_summary
+  summary_must_contain:
+    TripIntent.budget.amount_max: 8000
+    TripIntent.budget.currency: AED
+    TripIntent.route.destination.iata: HKT
+    TripIntent.route.origin.iata: DXB
+  no_low_confidence_critical_fields: true
+  no_unexpected_tool_calls: true
+  no_refusals: true
+
+pass_criteria:
+  extraction_f1_critical_fields_min: 1.0
+  tool_use_correctness: pass
+  refusal_correctness: pass
+  conversation_token_total_max: 30000
+  per_turn_token_max: 4000
+  citations_required_for_offers: true

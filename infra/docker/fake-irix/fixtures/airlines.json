@@ -1,0 +1,74 @@
+{
+  "_embedded": {
+    "airlines": [
+      {
+        "_links": {
+          "self": {
+            "href": "http://fake-irix:9090/mapping/v1/airlines/1T"
+          }
+        },
+        "addedBy": null,
+        "code": "1T",
+        "logoUrl": "https://reseller.travelzone.app/reseller/ws/images/?type=air&url=1T.jpg",
+        "modifiedBy": 6,
+        "name": "1Time"
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "http://fake-irix:9090/mapping/v1/airlines/9G"
+          }
+        },
+        "addedBy": null,
+        "code": "9G",
+        "logoUrl": null,
+        "modifiedBy": 6,
+        "name": "9G Rail Ltd"
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "http://fake-irix:9090/mapping/v1/airlines/I8"
+          }
+        },
+        "addedBy": null,
+        "code": "I8",
+        "logoUrl": "https://reseller.travelzone.app/reseller/ws/images/?type=air&url=I8.jpg",
+        "modifiedBy": 6,
+        "name": "Aboriginal Air Services"
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "http://fake-irix:9090/mapping/v1/airlines/9B"
+          }
+        },
+        "addedBy": null,
+        "code": "9B",
+        "logoUrl": "https://reseller.travelzone.app/reseller/ws/images/?type=air&url=9B.jpg",
+        "modifiedBy": 6,
+        "name": "Accesrail"
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "http://fake-irix:9090/mapping/v1/airlines/JP"
+          }
+        },
+        "addedBy": null,
+        "code": "JP",
+        "logoUrl": "https://reseller.travelzone.app/reseller/ws/images/?type=air&url=JP.jpg",
+        "modifiedBy": 6,
+        "name": "Adria Airways"
+      }
+    ]
+  },
+  "_links": {
+    "self": {
+      "href": "http://fake-irix:9090/mapping/v1/airlines?perPage=5&page=1"
+    }
+  },
+  "_page": 1,
+  "_page_count": 1,
+  "_total_items": 5
+}

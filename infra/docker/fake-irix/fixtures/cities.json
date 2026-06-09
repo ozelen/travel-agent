@@ -1,0 +1,114 @@
+{
+  "_embedded": {
+    "cities": [
+      {
+        "_links": {
+          "self": {
+            "href": "http://fake-irix:9090/mapping/v1/cities/7326"
+          }
+        },
+        "addedBy": 7,
+        "code": null,
+        "countryId": 153,
+        "geolocation": {
+          "latitude": null,
+          "longitude": null
+        },
+        "id": 7326,
+        "modifiedBy": null,
+        "name": "&#039;S-GRAVENZANDE",
+        "services": [
+          "hotel"
+        ]
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "http://fake-irix:9090/mapping/v1/cities/7327"
+          }
+        },
+        "addedBy": 7,
+        "code": null,
+        "countryId": 38,
+        "geolocation": {
+          "latitude": null,
+          "longitude": null
+        },
+        "id": 7327,
+        "modifiedBy": null,
+        "name": "100 MILE HOUSE, BC",
+        "services": [
+          "hotel"
+        ]
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "http://fake-irix:9090/mapping/v1/cities/7328"
+          }
+        },
+        "addedBy": 7,
+        "code": null,
+        "countryId": 38,
+        "geolocation": {
+          "latitude": null,
+          "longitude": null
+        },
+        "id": 7328,
+        "modifiedBy": null,
+        "name": "108 MILE RANCH, BC",
+        "services": [
+          "hotel"
+        ]
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "http://fake-irix:9090/mapping/v1/cities/7329"
+          }
+        },
+        "addedBy": 7,
+        "code": null,
+        "countryId": 58,
+        "geolocation": {
+          "latitude": null,
+          "longitude": null
+        },
+        "id": 7329,
+        "modifiedBy": 0,
+        "name": "6TH OF OCTOBER CITY",
+        "services": [
+          "hotel"
+        ]
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "http://fake-irix:9090/mapping/v1/cities/7330"
+          }
+        },
+        "addedBy": 7,
+        "code": null,
+        "countryId": 199,
+        "geolocation": {
+          "latitude": null,
+          "longitude": null
+        },
+        "id": 7330,
+        "modifiedBy": 0,
+        "name": "A ARNOIA",
+        "services": [
+          "hotel"
+        ]
+      }
+    ]
+  },
+  "_links": {
+    "self": {
+      "href": "http://fake-irix:9090/mapping/v1/cities?perPage=5&page=1"
+    }
+  },
+  "_page": 1,
+  "_page_count": 1,
+  "_total_items": 5
+}

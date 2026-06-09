@@ -1,0 +1,9 @@
+{
+  "value": "Dubai",
+  "confidence": 0.92,
+  "source": "guessed",
+  "provenance": {
+    "conversation_id": "conv_X",
+    "captured_at": "2026-05-21T09:14:02.180Z"
+  }
+}

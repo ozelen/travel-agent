@@ -1,0 +1,15 @@
+{
+  "schema_version": "conversation_summary.v1",
+  "conversation_id": "conv-gc-001",
+  "trip_intent_id": "ti-gc-001",
+  "customer_id": "persona-family-of-four",
+  "recap_text": "Family of four (2 adults, 2 children) from Dubai (DXB) planning a beach trip to Phuket (HKT) from 2026-08-10 to 2026-08-18. Budget AED 8000 total. Preferences: mid-class hotel, half-board. Showed hotel options sourced from cached catalog; freshness disclosed.",
+  "recap_language": "en",
+  "urgency": "low",
+  "sentiment": "positive",
+  "missing_fields": [],
+  "low_confidence_fields": [],
+  "rolling_summary_version": 2,
+  "created_at": "2026-06-03T10:02:15Z",
+  "created_by_model": "fixture-deterministic-v1"
+}

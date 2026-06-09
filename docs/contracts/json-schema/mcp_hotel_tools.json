@@ -1,0 +1,218 @@
+{
+  "$id": "mcp_hotel_tools.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Catalog hotel search MCP tools (v1)",
+  "description": "Shared input/output contracts for the four catalog.* hotel search tools. The Travel Catalog MCP server implements these; the Agent API MCP client consumes them. Strip rules from S-004 + S-009 are normative — outputs must not carry `srk`, `tokens.*`, `packageToken`, supplier identity, or internal cost margins. All offer payloads conform to catalog.json#/$defs/CatalogOffer.",
+  "$defs": {
+    "DestinationInput": {
+      "type": "object",
+      "oneOf": [
+        {"required": ["accommodation"], "properties": {"accommodation": {"$ref": "#/$defs/AccommodationListInput"}}},
+        {"required": ["city"], "properties": {"city": {"$ref": "#/$defs/CityRef"}}},
+        {"required": ["location"], "properties": {"location": {"$ref": "#/$defs/LocationRef"}}},
+        {"required": ["region"], "properties": {"region": {"$ref": "#/$defs/RegionRef"}}},
+        {"required": ["geofence"], "properties": {"geofence": {"$ref": "#/$defs/Geofence"}}}
+      ]
+    },
+    "AccommodationListInput": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 200,
+      "items": {"type": "string", "pattern": "^irix:hotel:[0-9]+$"},
+      "description": "List of catalog hotel natural keys (e.g., 'irix:hotel:1234567')."
+    },
+    "CityRef":     {"type": "object", "required": ["natural_key"], "properties": {"natural_key": {"type": "string", "pattern": "^irix:city:[0-9]+$"}}},
+    "LocationRef": {"type": "object", "required": ["natural_key"], "properties": {"natural_key": {"type": "string", "pattern": "^irix:location:[0-9]+$"}}},
+    "RegionRef":   {"type": "object", "required": ["natural_key"], "properties": {"natural_key": {"type": "string", "pattern": "^irix:region:[0-9]+$"}}},
+    "Geofence": {
+      "type": "object",
+      "required": ["latitude", "longitude", "radius_km"],
+      "properties": {
+        "latitude":  {"type": "number", "minimum": -90,  "maximum":  90},
+        "longitude": {"type": "number", "minimum": -180, "maximum": 180},
+        "radius_km": {"type": "number", "exclusiveMinimum": 0, "maximum": 500}
+      }
+    },
+    "OccupancyInput": {
+      "type": "object",
+      "required": ["leader_nationality_iso", "rooms"],
+      "properties": {
+        "leader_nationality_iso": {"type": "string", "pattern": "^[A-Z]{2}$", "description": "ISO 3166-1 alpha-2 (US, GB, DE...). Tool resolves to IRIX nationality ID via catalog_nationalities."},
+        "rooms": {
+          "type": "array", "minItems": 1, "maxItems": 5,
+          "items": {
+            "type": "object", "required": ["adults"],
+            "properties": {
+              "adults":        {"type": "integer", "minimum": 1, "maximum": 9},
+              "children_ages": {"type": "array", "items": {"type": "integer", "minimum": 0, "maximum": 17}, "default": []}
+            }
+          }
+        },
+        "complete_offers_only": {"type": "boolean", "default": false}
+      }
+    },
+    "LocalHotelCandidate": {
+      "type": "object",
+      "required": ["hotel_natural_key", "name"],
+      "properties": {
+        "hotel_natural_key":  {"type": "string", "pattern": "^irix:hotel:[0-9]+$"},
+        "name":               {"type": "string"},
+        "stars":              {"type": ["integer", "null"], "minimum": 0, "maximum": 5},
+        "country_natural_key":{"type": ["string", "null"]},
+        "city_natural_key":   {"type": ["string", "null"]},
+        "latitude":           {"type": ["number", "null"]},
+        "longitude":          {"type": ["number", "null"]},
+        "facility_summary":   {"type": "array", "items": {"type": "string"}, "default": []},
+        "category_summary":   {"type": "array", "items": {"type": "string"}, "default": []},
+        "distance_km":        {"type": ["number", "null"], "description": "Present when destination is geofence/city; computed from center."}
+      }
+    },
+    "Freshness":   {"$ref": "catalog.json#/$defs/Freshness"},
+    "CatalogOffer":{"$ref": "catalog.json#/$defs/CatalogOffer"},
+    "SearchRunState": {
+      "type": "object",
+      "required": ["search_run_id", "status"],
+      "properties": {
+        "search_run_id": {"type": "string", "format": "uuid", "description": "Opaque catalog-side handle. NOT the IRIX srk."},
+        "status":        {"type": "string", "enum": ["pending", "running", "ready", "stopped", "failed", "expired"]},
+        "progress_percent": {"type": ["integer", "null"], "minimum": 0, "maximum": 100},
+        "total_hotels":  {"type": ["integer", "null"]},
+        "total_offers":  {"type": ["integer", "null"]},
+        "expires_at":    {"type": "string", "format": "date-time"}
+      }
+    }
+  },
+  "tools": {
+    "catalog.find_hotels_local": {
+      "description": "Structured cold lookup over catalog_hotels + enrichment tables. No network. Returns hotel candidates without prices. Use to bound the universe before catalog.shortlist_with_prices.",
+      "scope": "catalog.read",
+      "input": {
+        "type": "object",
+        "required": ["destination"],
+        "properties": {
+          "destination":   {"$ref": "#/$defs/DestinationInput"},
+          "min_class":     {"type": "integer", "minimum": 0, "maximum": 5},
+          "max_class":     {"type": "integer", "minimum": 0, "maximum": 5},
+          "facility_ids":  {"type": "array", "items": {"type": "integer"}, "description": "IRIX facility ids (catalog_hotel_taxonomy)."},
+          "category_ids":  {"type": "array", "items": {"type": "integer"}},
+          "name_contains": {"type": "string", "minLength": 2},
+          "page":          {"type": "integer", "minimum": 1, "default": 1},
+          "page_size":     {"type": "integer", "minimum": 1, "maximum": 200, "default": 50}
+        }
+      },
+      "output": {
+        "type": "object",
+        "required": ["candidates", "page", "page_size", "total", "has_more"],
+        "properties": {
+          "candidates": {"type": "array", "items": {"$ref": "#/$defs/LocalHotelCandidate"}},
+          "page":       {"type": "integer"},
+          "page_size":  {"type": "integer"},
+          "total":      {"type": "integer"},
+          "has_more":   {"type": "boolean"},
+          "freshness":  {"$ref": "#/$defs/Freshness"}
+        }
+      }
+    },
+    "catalog.shortlist_with_prices": {
+      "description": "Given <=200 hotel natural keys + trip dates + occupancy, returns offers. Reads cache first (Redis + catalog_offer_snapshots); on miss calls IRIX /hotels/v1/search/sync. Idempotent on (fingerprint, hotel_id). Strip rules apply.",
+      "scope": "catalog.read",
+      "input": {
+        "type": "object",
+        "required": ["hotel_natural_keys", "check_in", "check_out", "occupancy"],
+        "properties": {
+          "hotel_natural_keys": {"type": "array", "minItems": 1, "maxItems": 200, "items": {"type": "string", "pattern": "^irix:hotel:[0-9]+$"}},
+          "check_in":           {"type": "string", "format": "date"},
+          "check_out":          {"type": "string", "format": "date"},
+          "occupancy":          {"$ref": "#/$defs/OccupancyInput"},
+          "currency":           {"type": "string", "pattern": "^[A-Z]{3}$", "default": "USD"},
+          "max_price_per_night":{"type": "number", "exclusiveMinimum": 0, "description": "Post-filter applied client-side after IRIX returns."},
+          "board_basis":        {"type": "array", "items": {"type": "string"}, "description": "RO, BB, HB, FB, AI. Optional post-filter."},
+          "refundable_only":    {"type": "boolean", "default": false},
+          "timeout_seconds":    {"type": "integer", "minimum": 1, "maximum": 60, "default": 15}
+        }
+      },
+      "output": {
+        "type": "object",
+        "required": ["offers", "requested_count", "returned_count", "freshness"],
+        "properties": {
+          "offers":           {"type": "array", "items": {"$ref": "#/$defs/CatalogOffer"}},
+          "requested_count":  {"type": "integer"},
+          "returned_count":   {"type": "integer"},
+          "no_availability":  {"type": "array", "items": {"type": "string"}, "description": "Subset of input hotel_natural_keys with zero offers in this slot."},
+          "cached_hits":      {"type": "integer"},
+          "live_calls":       {"type": "integer"},
+          "freshness":        {"$ref": "#/$defs/Freshness"},
+          "warnings":         {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "catalog.search_destination_live": {
+      "description": "Wraps async POST /hotels/v1/search/start. Returns a catalog-side search_run_id (NOT srk) and optionally partial offers as IRIX progresses. Use when the agent has a destination but no candidate list.",
+      "scope": "catalog.read",
+      "input": {
+        "type": "object",
+        "required": ["destination", "check_in", "check_out", "occupancy"],
+        "properties": {
+          "destination":      {"$ref": "#/$defs/DestinationInput"},
+          "check_in":         {"type": "string", "format": "date"},
+          "check_out":        {"type": "string", "format": "date"},
+          "occupancy":        {"$ref": "#/$defs/OccupancyInput"},
+          "currency":         {"type": "string", "pattern": "^[A-Z]{3}$", "default": "USD"},
+          "language":         {"type": "string", "default": "en_GB"},
+          "wait_for_ready":   {"type": "boolean", "default": false, "description": "If true, poll progress until ready or timeout."},
+          "timeout_seconds":  {"type": "integer", "minimum": 1, "maximum": 60, "default": 20},
+          "sort":             {"type": "string", "enum": ["price", "stars", "distance", "recommended"], "default": "price"}
+        }
+      },
+      "output": {
+        "type": "object",
+        "required": ["run"],
+        "properties": {
+          "run": {"$ref": "#/$defs/SearchRunState"},
+          "partial_offers": {"type": "array", "items": {"$ref": "#/$defs/CatalogOffer"}, "default": []},
+          "freshness":      {"$ref": "#/$defs/Freshness"}
+        }
+      }
+    },
+    "catalog.refine_search": {
+      "description": "Apply post-search filters on an existing search_run_id. Reuses the cached IRIX srk via GET /search/results/{srk}; never starts a new search. Returns a paged subset.",
+      "scope": "catalog.read",
+      "input": {
+        "type": "object",
+        "required": ["search_run_id"],
+        "properties": {
+          "search_run_id": {"type": "string", "format": "uuid"},
+          "filters": {
+            "type": "object",
+            "properties": {
+              "price_range":   {"type": "object", "properties": {"min": {"type": "number"}, "max": {"type": "number"}}},
+              "geofence":      {"$ref": "#/$defs/Geofence"},
+              "facility_ids":  {"type": "array", "items": {"type": "integer"}},
+              "category_ids":  {"type": "array", "items": {"type": "integer"}},
+              "type_ids":      {"type": "array", "items": {"type": "integer"}},
+              "board_basis":   {"type": "array", "items": {"type": "string"}},
+              "refundable_only":{"type": "boolean"},
+              "classifications":{"type": "array", "items": {"type": "integer", "minimum": 1, "maximum": 5}},
+              "name_contains": {"type": "string", "minLength": 2}
+            }
+          },
+          "sort":      {"type": "string", "enum": ["price", "stars", "distance", "recommended"], "default": "price"},
+          "page":      {"type": "integer", "minimum": 1, "default": 1},
+          "page_size": {"type": "integer", "minimum": 1, "maximum": 100, "default": 20}
+        }
+      },
+      "output": {
+        "type": "object",
+        "required": ["offers", "page", "page_size", "total", "has_more"],
+        "properties": {
+          "offers":    {"type": "array", "items": {"$ref": "#/$defs/CatalogOffer"}},
+          "page":      {"type": "integer"},
+          "page_size": {"type": "integer"},
+          "total":     {"type": "integer"},
+          "has_more":  {"type": "boolean"},
+          "freshness": {"$ref": "#/$defs/Freshness"}
+        }
+      }
+    }
+  }
+}

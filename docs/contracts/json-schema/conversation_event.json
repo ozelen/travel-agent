@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://travel-agent.ozelen.dev/contracts/conversation_event.v1.json",
+  "title": "ConversationEvent",
+  "description": "DRAFT — proposal under TA-002. Per-turn / sub-turn event for persistence + SSE.",
+  "type": "object",
+  "$defs": {
+    "Role": {"type": "string", "enum": ["user", "assistant", "system", "tool", "human_agent"]},
+    "EventType": {
+      "type": "string",
+      "enum": [
+        "turn_started", "user_message", "assistant_delta", "assistant_message",
+        "tool_call_started", "tool_call_completed", "fact_extracted",
+        "validation_error", "clarification_requested", "summary_updated",
+        "handoff_requested", "turn_completed", "error"
+      ]
+    },
+    "MessageContent": {
+      "type": "object",
+      "required": ["text"],
+      "properties": {
+        "text": {"type": "string"},
+        "language": {"$ref": "extracted_fact.json#/$defs/Language"}
+      }
+    },
+    "ExtractedFactPayload": {
+      "type": "object",
+      "required": ["path", "value", "confidence", "source"],
+      "properties": {
+        "path": {"type": "string"},
+        "value": {},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "source": {"type": "string"},
+        "is_user_confirmed": {"type": "boolean", "default": false}
+      }
+    },
+    "ToolCallRef": {
+      "type": "object",
+      "required": ["tool_call_id", "tool_name"],
+      "properties": {
+        "tool_call_id": {"type": "string"},
+        "tool_name": {"type": "string"}
+      }
+    },
+    "ValidationErrorPayload": {
+      "type": "object",
+      "required": ["field_path", "reason"],
+      "properties": {
+        "field_path": {"type": "string"},
+        "rejected_value": {},
+        "reason": {"type": "string"},
+        "code": {"type": "string"}
+      }
+    },
+    "TokenUsage": {"$ref": "observability.json#/$defs/TokenUsage"},
+    "Conversation": {
+      "type": "object",
+      "required": ["schema_version", "conversation_id", "started_at", "last_event_at"],
+      "properties": {
+        "schema_version": {"type": "string", "const": "conversation.v1"},
+        "conversation_id": {"type": "string"},
+        "customer_id": {"type": "string"},
+        "trip_intent_id": {"type": "string"},
+        "channel": {"type": "string", "default": "web_widget"},
+        "primary_language": {"type": "string", "default": "en"},
+        "started_at": {"type": "string", "format": "date-time"},
+        "last_event_at": {"type": "string", "format": "date-time"},
+        "ended_at": {"type": "string", "format": "date-time"},
+        "turn_count": {"type": "integer", "minimum": 0, "default": 0},
+        "total_tokens": {"type": "integer", "minimum": 0, "default": 0}
+      }
+    }
+  },
+  "type": "object",
+  "required": ["schema_version", "event_id", "conversation_id", "turn_id", "sequence", "role", "type", "created_at"],
+  "properties": {
+    "schema_version": {"type": "string", "const": "conversation_event.v1"},
+    "event_id": {"type": "string"},
+    "conversation_id": {"type": "string"},
+    "turn_id": {"type": "string"},
+    "sequence": {"type": "integer"},
+    "role": {"$ref": "#/$defs/Role"},
+    "type": {"$ref": "#/$defs/EventType"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "message": {"$ref": "#/$defs/MessageContent"},
+    "fact": {"$ref": "#/$defs/ExtractedFactPayload"},
+    "tool_call": {"$ref": "#/$defs/ToolCallRef"},
+    "validation_error": {"$ref": "#/$defs/ValidationErrorPayload"},
+    "summary_version": {"type": "integer"},
+    "error_message": {"type": "string"},
+    "token_usage": {"$ref": "#/$defs/TokenUsage"},
+    "metadata": {"type": "object"}
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": "conversation_event.v1",
+  "event_id": "evt_01HF3QHQ8R7W9XYZK2N5M6P7Q8",
+  "conversation_id": "conv_01HF3QH7N1A2B3C4D5E6F7G8H9",
+  "turn_id": "turn_004",
+  "sequence": 27,
+  "role": "system",
+  "type": "summary_updated",
+  "created_at": "2026-05-21T09:24:55.120Z",
+  "summary_version": 3,
+  "token_usage": {
+    "schema_version": "token_usage.v1",
+    "provider": "openai",
+    "model_id": "gpt-4o-mini-2024-07-18",
+    "input_tokens": 7820,
+    "cached_input_tokens": 6100,
+    "output_tokens": 312,
+    "reasoning_tokens": 0,
+    "cost_usd": 0.00214
+  },
+  "metadata": {
+    "reason": "CUTOFF",
+    "notes": "Rolling summary regenerated because turn-window token budget (8000) was exceeded; older turns compacted into rolling_summary v3."
+  }
+}

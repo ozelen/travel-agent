@@ -1,0 +1,166 @@
+# --- macOS ---
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd
+
+# --- IDE / editors ---
+.idea/
+.vscode/
+*.code-workspace
+.history/
+.fleet/
+*.swp
+*.swo
+*~
+.cursor/
+
+# --- Logs / temp ---
+*.log
+logs/
+tmp/
+.tmp/
+.cache/
+
+# --- Environment / secrets ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+secrets/
+
+# IRIX probe outputs (real API samples — may carry trade-sensitive content
+# even though access tokens are never written; safer to keep local-only).
+infra/scripts/irix-samples/
+.secrets/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+pip-wheel-metadata/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pyre/
+.pytype/
+.dmypy.json
+dmypy.json
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+*.cover
+*.py,cover
+.tox/
+.nox/
+.hypothesis/
+.python-version
+
+# Python virtualenvs
+.venv/
+venv/
+env/
+ENV/
+.virtualenv/
+
+# Poetry / uv / pip
+poetry.toml
+.pdm.toml
+.pdm-python
+.pdm-build/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Django
+*.sqlite3
+*.sqlite3-journal
+db.sqlite3
+local_settings.py
+media/
+staticfiles/
+
+# Celery
+celerybeat-schedule
+celerybeat.pid
+
+# --- Node / TypeScript ---
+node_modules/
+.pnp.*
+.yarn/cache/
+.yarn/install-state.gz
+.yarn/build-state.yml
+.yarn/unplugged/
+.pnpm-store/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+.npm/
+
+# Build outputs
+dist/
+build/
+out/
+.next/
+.nuxt/
+.turbo/
+.vite/
+.svelte-kit/
+.parcel-cache/
+.eslintcache
+.stylelintcache
+*.tsbuildinfo
+
+# Test outputs
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+
+# --- Terraform ---
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfplan.*
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# --- Misc ---
+*.bak
+*.orig
+*.rej
+.envrc

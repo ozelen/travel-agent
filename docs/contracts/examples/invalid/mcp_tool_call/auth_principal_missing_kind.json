@@ -1,0 +1,13 @@
+{
+  "schema_version": "mcp_tool_call.v1",
+  "tool_call_id": "tc_X",
+  "conversation_id": "conv_X",
+  "turn_id": "turn_012",
+  "audit_id": "aud_X",
+  "tool_name": "catalog.search_hotels",
+  "args_schema_ref": "https://travel-agent.ozelen.dev/contracts/catalog.v1.json#/$defs/CatalogSearchRequest",
+  "args": {"product": "hotel"},
+  "auth": {"principal_id": "svc_agent_api", "scopes": ["catalog.read"]},
+  "status": "succeeded",
+  "started_at": "2026-05-21T09:29:11.000Z"
+}

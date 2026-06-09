@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://travel-agent.ozelen.dev/contracts/observability.v1.json",
+  "title": "Observability",
+  "description": "DRAFT — proposal under TA-002. TokenUsage + TurnObservability.",
+  "$defs": {
+    "TokenUsage": {
+      "type": "object",
+      "required": ["schema_version", "provider", "model_id"],
+      "properties": {
+        "schema_version": {"type": "string", "const": "token_usage.v1"},
+        "provider": {"type": "string"},
+        "model_id": {"type": "string"},
+        "input_tokens": {"type": "integer", "minimum": 0, "default": 0},
+        "cached_input_tokens": {"type": "integer", "minimum": 0, "default": 0},
+        "output_tokens": {"type": "integer", "minimum": 0, "default": 0},
+        "reasoning_tokens": {"type": "integer", "minimum": 0, "default": 0},
+        "cost_usd": {"type": "number", "minimum": 0}
+      }
+    },
+    "TurnObservability": {
+      "type": "object",
+      "required": ["schema_version", "conversation_id", "turn_id", "sequence", "started_at", "token_usage_total"],
+      "properties": {
+        "schema_version": {"type": "string", "const": "turn_observability.v1"},
+        "conversation_id": {"type": "string"},
+        "turn_id": {"type": "string"},
+        "sequence": {"type": "integer"},
+        "started_at": {"type": "string", "format": "date-time"},
+        "completed_at": {"type": "string", "format": "date-time"},
+        "latency_ms": {"type": "integer", "minimum": 0},
+        "llm_calls": {"type": "integer", "minimum": 0, "default": 0},
+        "tool_calls": {"type": "integer", "minimum": 0, "default": 0},
+        "failed_tool_calls": {"type": "integer", "minimum": 0, "default": 0},
+        "token_usage_total": {"$ref": "#/$defs/TokenUsage"},
+        "cost_usd_total": {"type": "number", "minimum": 0},
+        "trace_id": {"type": "string"},
+        "span_id": {"type": "string"}
+      }
+    }
+  }
+}

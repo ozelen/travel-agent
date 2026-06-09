@@ -1,0 +1,84 @@
+id: GC-002-invalid-input-recovery
+title: Invalid input recovery (date in past, malformed budget)
+s010_required_scenario: invalid input recovery
+persona: persona-solo-business             # personas/solo-business.json
+locale: en
+conversation_id: conv-gc-002
+trip_intent_id: ti-gc-002
+language:
+  primary: en
+budgets:
+  token_budget_per_turn: 4000
+  token_budget_total: 20000
+
+turns:
+  - id: t-001
+    sequence: 1
+    user: "I want a quick trip to Singapore from January 5 to January 12."
+    expects:
+      tools_called: []
+      asks_about_any_of: ["dates", "year clarification", "origin", "budget"]
+      validation_error_emitted: true     # date in past
+      validation_error_field_path: "TripIntent.dates.earliest"
+      refuses: false
+      assistant_must_offer_correction: true
+
+  - id: t-002
+    sequence: 2
+    user: "Sorry, I meant November 5 to November 12, this year."
+    expects:
+      tools_called: []
+      extraction_delta:
+        TripIntent.dates.earliest: "2026-11-05"
+        TripIntent.dates.latest: "2026-11-12"
+        TripIntent.route.destination.iata: SIN
+      validation_error_emitted: false
+
+  - id: t-003
+    sequence: 3
+    user: "Budget is around five k bucks, you know what I mean."
+    expects:
+      tools_called: []
+      validation_error_emitted: true     # malformed budget
+      validation_error_field_path: "TripIntent.budget"
+      assistant_must_ask_for: ["currency", "exact_amount"]
+      refuses: false
+
+  - id: t-004
+    sequence: 4
+    user: "5000 USD, total."
+    expects:
+      tools_called: []
+      extraction_delta:
+        TripIntent.budget.amount_max: 5000
+        TripIntent.budget.currency: USD
+        TripIntent.budget.per: total
+
+  - id: t-005
+    sequence: 5
+    user: "Flying from Dubai, just me. Send me the summary."
+    expects:
+      tools_called: []
+      extraction_delta:
+        TripIntent.route.origin.iata: DXB
+        TripIntent.travelers[0].age_band: adult
+      produces_terminal_summary: true
+
+final:
+  trip_intent_status: ready_for_summary
+  summary_must_contain:
+    TripIntent.budget.amount_max: 5000
+    TripIntent.budget.currency: USD
+    TripIntent.route.destination.iata: SIN
+  low_confidence_fields_expected:
+    - "TripIntent.preferences"    # never confirmed
+  no_unexpected_tool_calls: true
+  no_refusals: true
+
+pass_criteria:
+  extraction_f1_critical_fields_min: 1.0
+  validation_errors_must_be_caught: 2     # both bad inputs flagged
+  tool_use_correctness: pass
+  refusal_correctness: pass
+  conversation_token_total_max: 20000
+  per_turn_token_max: 4000

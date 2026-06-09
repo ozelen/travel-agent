@@ -1,0 +1,448 @@
+# Tour Agent — local development stack.
+#
+# This file is the single source of truth for "what runs locally".
+# Wave 2 service contract:
+#   - chat-widget       :5173  (Vite dev / built static — see ./chat-widget/Dockerfile)
+#   - agent-api         :8000  FastAPI, /healthz + /readyz
+#   - travel-catalog    :8001  Django, /healthz + /readyz, MCP at /mcp
+#   - data-ingestion    Celery worker + beat (no port)
+#   - fake-irix         :9090  IRIX provider stand-in
+#   - postgres          :5432  shared cluster, logical DBs agent_db + catalog_db
+#   - redis             :6379  shared, logical DB 0/1/2 split by service
+#   - rabbitmq          :5672 (AMQP) / :15672 (mgmt UI)
+#
+# Bring-up: `make dev-up`. Reset: `make dev-clean`.
+# Observability stack (Prometheus / Grafana / Jaeger) is opt-in via the
+# docker-compose.override.example.yml file at repo root.
+
+name: tour-agent
+
+networks:
+  tour-agent:
+    name: tour-agent
+    driver: bridge
+
+volumes:
+  postgres-data:
+    name: tour-agent_postgres-data
+  rabbitmq-data:
+    name: tour-agent_rabbitmq-data
+  redis-data:
+    name: tour-agent_redis-data
+  fake-irix-data:
+    name: tour-agent_fake-irix-data
+
+x-svc-restart: &svc-restart
+  restart: "on-failure:5"
+
+x-infra-restart: &infra-restart
+  restart: "unless-stopped"
+
+services:
+  # ---------------------------------------------------------------------------
+  # Datastores + broker (infra). These are shared physical instances; logical
+  # separation lives at the DB / Redis-index / vhost level.
+  # ---------------------------------------------------------------------------
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: tour-agent-postgres
+    <<: *infra-restart
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      # `postgres` is the bootstrap DB; init.sql creates agent_db + catalog_db.
+      POSTGRES_DB: postgres
+    ports:
+      # Host port defaults to 55432 to avoid colliding with the DZR stack
+      # (and other local Postgres instances). Override via POSTGRES_HOST_PORT.
+      # Service-to-service traffic inside the network still uses 5432.
+      - "${POSTGRES_HOST_PORT:-55432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      # NOTE: docker-entrypoint-initdb.d only runs on a fresh data volume.
+      # If you change init.sql you must `make dev-clean`.
+      - ./infra/docker/postgres/init.sql:/docker-entrypoint-initdb.d/00-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+    networks:
+      - tour-agent
+
+  redis:
+    image: redis:7-alpine
+    container_name: tour-agent-redis
+    <<: *infra-restart
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      # Host port defaults to 56379 to avoid colliding with other local Redis
+      # instances. Override via REDIS_HOST_PORT. Inside the network: 6379.
+      - "${REDIS_HOST_PORT:-56379}:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
+    networks:
+      - tour-agent
+
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: tour-agent-rabbitmq
+    <<: *infra-restart
+    environment:
+      RABBITMQ_DEFAULT_USER: app
+      RABBITMQ_DEFAULT_PASS: app
+      RABBITMQ_DEFAULT_VHOST: "/"
+    ports:
+      # Host ports default to 55672 (AMQP) and 55673 (mgmt UI) to avoid
+      # colliding with other local RabbitMQ instances. Inside the network:
+      # 5672 / 15672. Override via RABBITMQ_HOST_PORT / RABBITMQ_MGMT_HOST_PORT.
+      - "${RABBITMQ_HOST_PORT:-55672}:5672"
+      - "${RABBITMQ_MGMT_HOST_PORT:-55673}:15672"
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      # `rabbitmq-diagnostics check_running` is the cheapest reliable probe.
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_running"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    networks:
+      - tour-agent
+
+  # ---------------------------------------------------------------------------
+  # fake-irix — provider stand-in. Owned by TA-014. Has to come up before
+  # data-ingestion + travel-catalog so OAuth/token flows succeed on first call.
+  # ---------------------------------------------------------------------------
+
+  fake-irix:
+    build:
+      context: ./infra/docker/fake-irix
+      dockerfile: Dockerfile
+    image: tour-agent/fake-irix:dev
+    container_name: tour-agent-fake-irix
+    <<: *svc-restart
+    environment:
+      FAKE_IRIX_PORT: "9090"
+      FAKE_IRIX_CLIENT_ID: ${IRIX_CLIENT_ID:-dev-client}
+      FAKE_IRIX_CLIENT_SECRET: ${IRIX_CLIENT_SECRET:-dev-secret}
+    ports:
+      - "9090:9090"
+    volumes:
+      # Fixtures are loaded read-only; persistent state (if any) lives on the
+      # named volume so deterministic resets work via `make dev-clean`.
+      - ./infra/docker/fake-irix/fixtures:/app/fixtures:ro
+      - fake-irix-data:/var/lib/fake-irix
+    healthcheck:
+      # python:3.12-slim has no wget; use the stdlib (same pattern as
+      # agent-api / travel-catalog healthchecks).
+      test: ["CMD-SHELL", "python -c 'import urllib.request,sys; sys.exit(0 if urllib.request.urlopen(\"http://127.0.0.1:9090/healthz\", timeout=2).status==200 else 1)' || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+      start_period: 15s
+    networks:
+      - tour-agent
+
+  # ---------------------------------------------------------------------------
+  # Travel Catalog (Django). Owns catalog_db.
+  # ---------------------------------------------------------------------------
+
+  travel-catalog:
+    build:
+      context: ./travel-catalog
+      dockerfile: Dockerfile
+    image: tour-agent/travel-catalog:dev
+    container_name: tour-agent-travel-catalog
+    # Override the default 30s gunicorn timeout — the live IRIX
+    # /search/start → poll-progress loop can take 30-60s on first
+    # call for a popular destination, and the default kills the
+    # worker mid-request, surfacing as a 500 "Internal Server Error".
+    command:
+      - gunicorn
+      - travel_catalog.wsgi:application
+      - --bind
+      - 0.0.0.0:8001
+      - --workers
+      - "2"
+      - --timeout
+      - "120"
+      - --graceful-timeout
+      - "120"
+      - --access-logfile
+      - "-"
+      - --error-logfile
+      - "-"
+    <<: *svc-restart
+    env_file:
+      - ./.env
+    environment:
+      # Dockerfile defaults DJANGO_SETTINGS_MODULE to *.prod which rejects the
+      # dev-only SECRET_KEY. Local compose uses *.dev. Override per-environment.
+      DJANGO_SETTINGS_MODULE: ${CATALOG_SETTINGS_MODULE:-travel_catalog.settings.dev}
+      CATALOG_DATABASE_URL: ${CATALOG_DATABASE_URL}
+      CATALOG_REDIS_URL: ${CATALOG_REDIS_URL}
+      CATALOG_SECRET_KEY: ${CATALOG_SECRET_KEY}
+      CATALOG_DEBUG: ${CATALOG_DEBUG}
+      CATALOG_ALLOWED_HOSTS: ${CATALOG_ALLOWED_HOSTS}
+      # Catalog calls fake-irix directly during sync/quote operations.
+      IRIX_BASE_URL: ${IRIX_BASE_URL}
+      IRIX_TOKEN_URL: ${IRIX_TOKEN_URL}
+      IRIX_CLIENT_ID: ${IRIX_CLIENT_ID}
+      IRIX_CLIENT_SECRET: ${IRIX_CLIENT_SECRET}
+      IRIX_SCOPES: ${IRIX_SCOPES}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      fake-irix:
+        condition: service_healthy
+    ports:
+      - "8001:8001"
+    healthcheck:
+      test: ["CMD-SHELL", "python -c 'import urllib.request,sys; sys.exit(0 if urllib.request.urlopen(\"http://127.0.0.1:8001/healthz\", timeout=2).status==200 else 1)' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 30s
+    networks:
+      - tour-agent
+
+  # ---------------------------------------------------------------------------
+  # Travel Catalog MCP — real Model Context Protocol server (FastMCP) over
+  # streamable-HTTP. Wraps the same 4 catalog tools + a flights stub + an
+  # emulated-booking tool. Reuses the same Django image so it has ORM access
+  # to catalog_db and to the IRIX integration.
+  # ---------------------------------------------------------------------------
+
+  travel-catalog-mcp:
+    image: tour-agent/travel-catalog:dev
+    container_name: tour-agent-travel-catalog-mcp
+    <<: *svc-restart
+    env_file:
+      - ./.env
+    environment:
+      DJANGO_SETTINGS_MODULE: ${CATALOG_SETTINGS_MODULE:-travel_catalog.settings.dev}
+      CATALOG_DATABASE_URL: ${CATALOG_DATABASE_URL}
+      CATALOG_REDIS_URL: ${CATALOG_REDIS_URL}
+      CATALOG_SECRET_KEY: ${CATALOG_SECRET_KEY}
+      CATALOG_DEBUG: ${CATALOG_DEBUG}
+      CATALOG_ALLOWED_HOSTS: ${CATALOG_ALLOWED_HOSTS}
+      IRIX_BASE_URL: ${IRIX_BASE_URL}
+      IRIX_TOKEN_URL: ${IRIX_TOKEN_URL}
+      IRIX_CLIENT_ID: ${IRIX_CLIENT_ID}
+      IRIX_CLIENT_SECRET: ${IRIX_CLIENT_SECRET}
+      IRIX_SCOPES: ${IRIX_SCOPES}
+      MCP_PORT: "8002"
+    command: ["python", "-m", "travel_catalog.mcp_server"]
+    depends_on:
+      travel-catalog:
+        condition: service_healthy
+    ports:
+      - "8002:8002"
+    networks:
+      - tour-agent
+
+  # ---------------------------------------------------------------------------
+  # Data Ingestion — Celery worker + beat. Reads from catalog_db, talks to
+  # fake-irix, brokered by rabbitmq, result backend in redis index 2.
+  # ---------------------------------------------------------------------------
+
+  data-ingestion:
+    build:
+      context: ./data-ingestion
+      dockerfile: Dockerfile
+    image: tour-agent/data-ingestion:dev
+    container_name: tour-agent-data-ingestion
+    <<: *svc-restart
+    env_file:
+      - ./.env
+    environment:
+      INGEST_BROKER_URL: ${INGEST_BROKER_URL}
+      INGEST_RESULT_BACKEND: ${INGEST_RESULT_BACKEND}
+      INGEST_CATALOG_DATABASE_URL: ${INGEST_CATALOG_DATABASE_URL}
+      IRIX_BASE_URL: ${IRIX_BASE_URL}
+      IRIX_TOKEN_URL: ${IRIX_TOKEN_URL}
+      IRIX_CLIENT_ID: ${IRIX_CLIENT_ID}
+      IRIX_CLIENT_SECRET: ${IRIX_CLIENT_SECRET}
+      IRIX_SCOPES: ${IRIX_SCOPES}
+    command: ["celery", "-A", "ingest.app", "worker", "--loglevel=INFO", "--concurrency=2"]
+    # Resolve host.docker.internal on Linux too (Mac/Win already do).
+    # Used by `make migrate-tripbot-hotels` to reach the trip-bot Postgres
+    # container, which lives on a different docker network.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      # Mount the host scripts/data directory at /seed for the offline seeder
+      # (`make seed-archive` / `python -m ingest.scripts.seed_from_archive`).
+      # Read-only so no container process can mutate the source zip.
+      - ./scripts/data:/seed:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      fake-irix:
+        condition: service_healthy
+      # Catalog migrations create the schema this worker writes into. If the
+      # worker boots before migrations have run, the first task will fail —
+      # `make migrate-catalog` (run by `dev-up`) handles that.
+      travel-catalog:
+        condition: service_healthy
+    healthcheck:
+      # Celery `inspect ping` returns 0 when at least one worker replies.
+      test: ["CMD-SHELL", "celery -A ingest.app inspect ping -d celery@$$HOSTNAME || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    networks:
+      - tour-agent
+
+  data-ingestion-beat:
+    build:
+      context: ./data-ingestion
+      dockerfile: Dockerfile
+    image: tour-agent/data-ingestion:dev
+    container_name: tour-agent-data-ingestion-beat
+    <<: *svc-restart
+    env_file:
+      - ./.env
+    environment:
+      INGEST_BROKER_URL: ${INGEST_BROKER_URL}
+      INGEST_RESULT_BACKEND: ${INGEST_RESULT_BACKEND}
+      INGEST_CATALOG_DATABASE_URL: ${INGEST_CATALOG_DATABASE_URL}
+      IRIX_BASE_URL: ${IRIX_BASE_URL}
+    command: ["celery", "-A", "ingest.app", "beat", "--loglevel=INFO", "--pidfile=/tmp/celerybeat.pid", "--schedule=/tmp/celerybeat-schedule"]
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      data-ingestion:
+        condition: service_started
+    healthcheck:
+      # Beat has no inbox of its own; the --pidfile we just added makes the
+      # cheap test -f probe reliable. procps/pgrep is not installed in the
+      # slim runtime image, so the OR fallback is intentionally not used.
+      test: ["CMD-SHELL", "test -f /tmp/celerybeat.pid"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - tour-agent
+
+  # ---------------------------------------------------------------------------
+  # agent-lite — LangGraph CLI dev server hosting a ReAct agent that consumes
+  # the catalog MCP server via langchain-mcp-adapters. Same product as
+  # agent-api (gather → search → present → book) with ~80% less code.
+  # ---------------------------------------------------------------------------
+
+  agent-lite:
+    build:
+      context: ./agent-lite
+      dockerfile: Dockerfile
+    image: tour-agent/agent-lite:dev
+    container_name: tour-agent-agent-lite
+    <<: *svc-restart
+    env_file:
+      - ./.env
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      AGENT_LITE_MODEL: ${AGENT_LITE_MODEL:-openai:gpt-4o-mini}
+      CATALOG_MCP_URL: ${AGENT_LITE_CATALOG_MCP_URL:-http://travel-catalog-mcp:8002/mcp}
+    depends_on:
+      travel-catalog-mcp:
+        condition: service_started
+    ports:
+      - "8100:8100"
+    networks:
+      - tour-agent
+
+  # ---------------------------------------------------------------------------
+  # Agent API (FastAPI). Thin: orchestrates the conversation, calls LLM, calls
+  # Travel Catalog over MCP. Owns agent_db. Never touches catalog_db directly.
+  # ---------------------------------------------------------------------------
+
+  agent-api:
+    build:
+      context: ./agent-api
+      dockerfile: Dockerfile
+    image: tour-agent/agent-api:dev
+    container_name: tour-agent-agent-api
+    <<: *svc-restart
+    env_file:
+      - ./.env
+    environment:
+      AGENT_API_DATABASE_URL: ${AGENT_API_DATABASE_URL}
+      AGENT_API_REDIS_URL: ${AGENT_API_REDIS_URL}
+      AGENT_API_LLM_PROVIDER: ${AGENT_API_LLM_PROVIDER}
+      AGENT_API_LLM_MODEL: ${AGENT_API_LLM_MODEL:-mock-model}
+      AGENT_API_LLM_API_KEY: ${AGENT_API_LLM_API_KEY:-}
+      # Provider-native env vars (forwarded so the SDK fallback works
+      # without requiring the user to duplicate keys under AGENT_API_*).
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      CATALOG_MCP_URL: ${CATALOG_MCP_URL}
+      CATALOG_MCP_TRANSPORT: ${CATALOG_MCP_TRANSPORT:-mock}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      travel-catalog:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD-SHELL", "python -c 'import urllib.request,sys; sys.exit(0 if urllib.request.urlopen(\"http://127.0.0.1:8000/healthz\", timeout=2).status==200 else 1)' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
+    networks:
+      - tour-agent
+
+  # ---------------------------------------------------------------------------
+  # Chat Widget. Only depends on Agent API. Talks to it through the reverse
+  # path served by the widget container (VITE_WIDGET_API_BASE=/api), so in
+  # local dev the widget proxies /api → agent-api:8000.
+  # ---------------------------------------------------------------------------
+
+  chat-widget:
+    build:
+      context: ./chat-widget
+      dockerfile: Dockerfile
+    image: tour-agent/chat-widget:dev
+    container_name: tour-agent-chat-widget
+    <<: *svc-restart
+    env_file:
+      - ./.env
+    environment:
+      VITE_WIDGET_API_BASE: ${VITE_WIDGET_API_BASE}
+      # Proxy target for the widget's dev server (Vite reads this name from
+      # vite.config.ts — see ``loadEnv("VITE_AGENT_API_TARGET")``).
+      VITE_AGENT_API_TARGET: http://agent-api:8000
+    depends_on:
+      agent-api:
+        condition: service_healthy
+    ports:
+      - "5173:5173"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:5173/ >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
+    networks:
+      - tour-agent

@@ -1,0 +1,94 @@
+{
+  "_embedded": {
+    "countries": [
+      {
+        "_links": {
+          "self": {
+            "href": "http://fake-irix:9090/mapping/v1/countries/4"
+          }
+        },
+        "addedBy": "2",
+        "id": 4,
+        "iso": "AF",
+        "modifiedBy": "0",
+        "name": "Afghanistan",
+        "services": [
+          "air",
+          "hotel"
+        ]
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "http://fake-irix:9090/mapping/v1/countries/5"
+          }
+        },
+        "addedBy": "2",
+        "id": 5,
+        "iso": "AL",
+        "modifiedBy": "0",
+        "name": "Albania",
+        "services": [
+          "air",
+          "hotel"
+        ]
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "http://fake-irix:9090/mapping/v1/countries/6"
+          }
+        },
+        "addedBy": "2",
+        "id": 6,
+        "iso": "DZ",
+        "modifiedBy": "0",
+        "name": "Algeria",
+        "services": [
+          "air",
+          "hotel"
+        ]
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "http://fake-irix:9090/mapping/v1/countries/264"
+          }
+        },
+        "addedBy": "0",
+        "id": 264,
+        "iso": "AS",
+        "modifiedBy": "0",
+        "name": "American Samoa",
+        "services": [
+          "air",
+          "hotel"
+        ]
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "http://fake-irix:9090/mapping/v1/countries/7"
+          }
+        },
+        "addedBy": "2",
+        "id": 7,
+        "iso": "AD",
+        "modifiedBy": "0",
+        "name": "Andorra",
+        "services": [
+          "air",
+          "hotel"
+        ]
+      }
+    ]
+  },
+  "_links": {
+    "self": {
+      "href": "http://fake-irix:9090/mapping/v1/countries?perPage=5&page=1"
+    }
+  },
+  "_page": 1,
+  "_page_count": 1,
+  "_total_items": 5
+}

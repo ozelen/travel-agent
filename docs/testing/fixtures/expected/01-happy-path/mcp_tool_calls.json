@@ -1,0 +1,53 @@
+[
+  {
+    "schema_version": "mcp_tool_call.v1",
+    "tool_call_id": "tc-gc-001-001",
+    "conversation_id": "conv-gc-001",
+    "turn_id": "t-004",
+    "audit_id": "audit-gc-001-001",
+    "tool_name": "search_hotels",
+    "tool_version": "v1",
+    "args_schema_ref": "catalog.json#/$defs/HotelSearchCriteria",
+    "result_schema_ref": "catalog.json#/$defs/CatalogSearchResponse",
+    "args": {
+      "destination": {"iata": "HKT", "city": "Phuket", "country_code": "TH"},
+      "check_in": "2026-08-10",
+      "check_out": "2026-08-18",
+      "travelers": [
+        {"age_band": "adult"},
+        {"age_band": "adult"},
+        {"age_band": "child"},
+        {"age_band": "child"}
+      ],
+      "rooms": 2,
+      "board_basis": "half_board",
+      "budget": {"amount_max": 8000, "currency": "AED", "per": "total"}
+    },
+    "result_summary": {
+      "offers_count": 3,
+      "served_from": "cache",
+      "warnings_count": 0,
+      "max_freshness_age_seconds": 1800
+    },
+    "result_ref": "fixture://catalog/search_hotels/gc-001-001",
+    "auth": {
+      "principal_kind": "service",
+      "principal_id": "agent-api",
+      "scopes": ["catalog.search"]
+    },
+    "status": "succeeded",
+    "started_at": "2026-06-03T10:01:42Z",
+    "completed_at": "2026-06-03T10:01:50Z",
+    "latency_ms": 8000,
+    "token_usage": {
+      "schema_version": "token_usage.v1",
+      "provider": "fixture",
+      "model_id": "fixture-deterministic-v1",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    "cost_usd": 0.0,
+    "metadata": {"idempotency_key": "ik-gc-001-001"}
+  }
+]

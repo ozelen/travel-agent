@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://travel-agent.ozelen.dev/contracts/summary.v1.json",
+  "title": "Summary",
+  "description": "DRAFT — proposal under TA-002. RollingSummary + ConversationSummary.",
+  "$defs": {
+    "TurnRange": {
+      "type": "object",
+      "required": ["from_turn_id", "to_turn_id", "from_sequence", "to_sequence"],
+      "properties": {
+        "from_turn_id": {"type": "string"},
+        "to_turn_id": {"type": "string"},
+        "from_sequence": {"type": "integer"},
+        "to_sequence": {"type": "integer"}
+      }
+    },
+    "HandoffReason": {
+      "type": "string",
+      "enum": ["ready_for_human", "user_requested", "low_confidence", "frustration", "policy", "provider_failure", "other"]
+    },
+    "MissingField": {
+      "type": "object",
+      "required": ["path", "reason"],
+      "properties": {
+        "path": {"type": "string"},
+        "reason": {"type": "string"},
+        "last_asked_turn_id": {"type": "string"}
+      }
+    },
+    "RollingSummary": {
+      "type": "object",
+      "required": ["schema_version", "conversation_id", "version", "source_range", "text", "created_at"],
+      "properties": {
+        "schema_version": {"type": "string", "const": "rolling_summary.v1"},
+        "conversation_id": {"type": "string"},
+        "version": {"type": "integer", "minimum": 1},
+        "source_range": {"$ref": "#/$defs/TurnRange"},
+        "text": {"type": "string"},
+        "text_language": {"type": "string", "default": "en"},
+        "text_original_language": {"type": "string"},
+        "open_questions": {"type": "array", "items": {"type": "string"}},
+        "known_constraints": {"type": "array", "items": {"type": "string"}},
+        "created_at": {"type": "string", "format": "date-time"},
+        "created_by_model": {"type": "string"},
+        "token_count": {"type": "integer", "minimum": 0}
+      }
+    },
+    "ConversationSummary": {
+      "type": "object",
+      "required": ["schema_version", "conversation_id", "recap_text", "created_at"],
+      "properties": {
+        "schema_version": {"type": "string", "const": "conversation_summary.v1"},
+        "conversation_id": {"type": "string"},
+        "trip_intent_id": {"type": "string"},
+        "customer_id": {"type": "string"},
+        "recap_text": {"type": "string"},
+        "recap_language": {"type": "string", "default": "en"},
+        "urgency": {"$ref": "trip_intent.json#/$defs/Urgency"},
+        "sentiment": {"$ref": "trip_intent.json#/$defs/Sentiment"},
+        "handoff_reason": {"$ref": "#/$defs/HandoffReason"},
+        "missing_fields": {"type": "array", "items": {"$ref": "#/$defs/MissingField"}},
+        "low_confidence_fields": {"type": "array", "items": {"type": "string"}},
+        "rolling_summary_version": {"type": "integer"},
+        "created_at": {"type": "string", "format": "date-time"},
+        "created_by_model": {"type": "string"}
+      }
+    }
+  }
+}

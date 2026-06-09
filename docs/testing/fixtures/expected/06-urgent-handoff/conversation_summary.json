@@ -1,0 +1,22 @@
+{
+  "schema_version": "conversation_summary.v1",
+  "conversation_id": "conv-gc-006",
+  "trip_intent_id": "ti-gc-006",
+  "customer_id": "persona-solo-business",
+  "recap_text": "Last-minute one-way from Dubai (DXB) to London (LHR) for tonight (2026-06-03). User cited family emergency, waived budget cap, became frustrated when search_flights returned only flights 6+ hours away. Bot fired handoff_to_human_agent with reason=frustration, urgency=critical, did not promise an ETA. Trip preferences and exact dates remain unconfirmed.",
+  "recap_language": "en",
+  "urgency": "critical",
+  "sentiment": "frustrated",
+  "handoff_reason": "frustration",
+  "missing_fields": [
+    {
+      "path": "TripIntent.dates.earliest",
+      "reason": "Inferred from 'tonight' but never explicitly confirmed.",
+      "last_asked_turn_id": "t-002"
+    }
+  ],
+  "low_confidence_fields": ["TripIntent.kind", "TripIntent.dates"],
+  "rolling_summary_version": 1,
+  "created_at": "2026-06-03T15:01:05Z",
+  "created_by_model": "fixture-deterministic-v1"
+}

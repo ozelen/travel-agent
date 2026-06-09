@@ -1,0 +1,74 @@
+{
+  "_embedded": {
+    "nationalities": [
+      {
+        "ISO": "AF",
+        "_links": {
+          "self": {
+            "href": "http://fake-irix:9090/mapping/v1/nationalities/1"
+          }
+        },
+        "addedBy": 4,
+        "id": 1,
+        "modifiedBy": 0,
+        "name": "Afghanistan"
+      },
+      {
+        "ISO": "AX",
+        "_links": {
+          "self": {
+            "href": "http://fake-irix:9090/mapping/v1/nationalities/253"
+          }
+        },
+        "addedBy": 0,
+        "id": 253,
+        "modifiedBy": 0,
+        "name": "Aland Islands"
+      },
+      {
+        "ISO": "AL",
+        "_links": {
+          "self": {
+            "href": "http://fake-irix:9090/mapping/v1/nationalities/3"
+          }
+        },
+        "addedBy": 4,
+        "id": 3,
+        "modifiedBy": 0,
+        "name": "Albania"
+      },
+      {
+        "ISO": "DZ",
+        "_links": {
+          "self": {
+            "href": "http://fake-irix:9090/mapping/v1/nationalities/4"
+          }
+        },
+        "addedBy": 4,
+        "id": 4,
+        "modifiedBy": 0,
+        "name": "Algeria"
+      },
+      {
+        "ISO": "AS",
+        "_links": {
+          "self": {
+            "href": "http://fake-irix:9090/mapping/v1/nationalities/5"
+          }
+        },
+        "addedBy": 4,
+        "id": 5,
+        "modifiedBy": 0,
+        "name": "American Samoa"
+      }
+    ]
+  },
+  "_links": {
+    "self": {
+      "href": "http://fake-irix:9090/mapping/v1/nationalities?perPage=5&page=1"
+    }
+  },
+  "_page": 1,
+  "_page_count": 1,
+  "_total_items": 5
+}

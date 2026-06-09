@@ -1,0 +1,18 @@
+{
+  "value": "Dubai",
+  "confidence": 0.92,
+  "source": "utterance",
+  "provenance": {
+    "conversation_id": "conv_01HF3QH7N1A2B3C4D5E6F7G8H9",
+    "turn_id": "turn_002",
+    "extractor": "gpt-4o-mini@2025-04-15:slot_extractor.v3",
+    "captured_at": "2026-05-21T09:14:02.180Z"
+  },
+  "language": {
+    "detected": "ru",
+    "normalized_to": "en",
+    "original_text": "Хотим в Дубай на майские"
+  },
+  "is_user_confirmed": false,
+  "notes": "Destination canonicalized to English city name; original Russian preserved."
+}

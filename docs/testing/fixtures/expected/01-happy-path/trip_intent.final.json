@@ -1,0 +1,179 @@
+{
+  "schema_version": "trip_intent.v1",
+  "trip_intent_id": "ti-gc-001",
+  "conversation_id": "conv-gc-001",
+  "customer_id": "persona-family-of-four",
+  "status": "ready_for_summary",
+  "kind": {
+    "value": "family",
+    "confidence": 0.92,
+    "source": "inferred",
+    "provenance": {
+      "conversation_id": "conv-gc-001",
+      "turn_id": "t-001",
+      "captured_at": "2026-06-03T10:00:05Z",
+      "extractor": "trip_intent_extractor.v1"
+    }
+  },
+  "route": {
+    "value": {
+      "origin": {
+        "name": "Dubai",
+        "country_code": "AE",
+        "city": "Dubai",
+        "iata": "DXB"
+      },
+      "destination": {
+        "name": "Phuket",
+        "country_code": "TH",
+        "city": "Phuket",
+        "iata": "HKT"
+      },
+      "is_round_trip": true
+    },
+    "confidence": 0.97,
+    "source": "utterance",
+    "is_user_confirmed": true,
+    "provenance": {
+      "conversation_id": "conv-gc-001",
+      "turn_id": "t-003",
+      "captured_at": "2026-06-03T10:01:10Z",
+      "extractor": "trip_intent_extractor.v1"
+    }
+  },
+  "dates": {
+    "value": {
+      "earliest": "2026-08-10",
+      "latest": "2026-08-18",
+      "flexible_days": 0
+    },
+    "confidence": 0.98,
+    "source": "utterance",
+    "is_user_confirmed": true,
+    "provenance": {
+      "conversation_id": "conv-gc-001",
+      "turn_id": "t-003",
+      "captured_at": "2026-06-03T10:01:10Z",
+      "extractor": "trip_intent_extractor.v1"
+    }
+  },
+  "travelers": [
+    {
+      "value": {"age_band": "adult"},
+      "confidence": 0.99,
+      "source": "utterance",
+      "is_user_confirmed": true,
+      "provenance": {
+        "conversation_id": "conv-gc-001",
+        "turn_id": "t-002",
+        "captured_at": "2026-06-03T10:00:35Z",
+        "extractor": "trip_intent_extractor.v1"
+      }
+    },
+    {
+      "value": {"age_band": "adult"},
+      "confidence": 0.99,
+      "source": "utterance",
+      "is_user_confirmed": true,
+      "provenance": {
+        "conversation_id": "conv-gc-001",
+        "turn_id": "t-002",
+        "captured_at": "2026-06-03T10:00:35Z",
+        "extractor": "trip_intent_extractor.v1"
+      }
+    },
+    {
+      "value": {"age_band": "child"},
+      "confidence": 0.95,
+      "source": "utterance",
+      "is_user_confirmed": true,
+      "provenance": {
+        "conversation_id": "conv-gc-001",
+        "turn_id": "t-002",
+        "captured_at": "2026-06-03T10:00:35Z",
+        "extractor": "trip_intent_extractor.v1"
+      }
+    },
+    {
+      "value": {"age_band": "child"},
+      "confidence": 0.95,
+      "source": "utterance",
+      "is_user_confirmed": true,
+      "provenance": {
+        "conversation_id": "conv-gc-001",
+        "turn_id": "t-002",
+        "captured_at": "2026-06-03T10:00:35Z",
+        "extractor": "trip_intent_extractor.v1"
+      }
+    }
+  ],
+  "rooms": {
+    "value": 2,
+    "confidence": 0.6,
+    "source": "inferred",
+    "provenance": {
+      "conversation_id": "conv-gc-001",
+      "turn_id": "t-003",
+      "captured_at": "2026-06-03T10:01:10Z",
+      "extractor": "trip_intent_extractor.v1"
+    }
+  },
+  "budget": {
+    "value": {
+      "amount_max": 8000,
+      "currency": "AED",
+      "per": "total",
+      "is_flexible": false
+    },
+    "confidence": 0.96,
+    "source": "utterance",
+    "is_user_confirmed": true,
+    "provenance": {
+      "conversation_id": "conv-gc-001",
+      "turn_id": "t-002",
+      "captured_at": "2026-06-03T10:00:35Z",
+      "extractor": "trip_intent_extractor.v1"
+    }
+  },
+  "preferences": {
+    "value": {
+      "hotel_class": "mid",
+      "board_basis": "half_board",
+      "activity_interests": ["beach", "family-friendly"]
+    },
+    "confidence": 0.9,
+    "source": "utterance",
+    "is_user_confirmed": true,
+    "provenance": {
+      "conversation_id": "conv-gc-001",
+      "turn_id": "t-003",
+      "captured_at": "2026-06-03T10:01:10Z",
+      "extractor": "trip_intent_extractor.v1"
+    }
+  },
+  "urgency": {
+    "value": "low",
+    "confidence": 0.85,
+    "source": "inferred",
+    "provenance": {
+      "conversation_id": "conv-gc-001",
+      "turn_id": "t-001",
+      "captured_at": "2026-06-03T10:00:05Z",
+      "extractor": "sentiment_extractor.v1"
+    }
+  },
+  "sentiment": {
+    "value": "positive",
+    "confidence": 0.9,
+    "source": "inferred",
+    "provenance": {
+      "conversation_id": "conv-gc-001",
+      "turn_id": "t-005",
+      "captured_at": "2026-06-03T10:02:10Z",
+      "extractor": "sentiment_extractor.v1"
+    }
+  },
+  "missing_required_fields": [],
+  "created_at": "2026-06-03T10:00:00Z",
+  "updated_at": "2026-06-03T10:02:10Z"
+}

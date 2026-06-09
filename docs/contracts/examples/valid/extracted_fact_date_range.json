@@ -1,0 +1,22 @@
+{
+  "value": {
+    "earliest": "2026-08-12",
+    "latest": "2026-08-22",
+    "flexible_days": 2
+  },
+  "confidence": 0.41,
+  "source": "inferred",
+  "provenance": {
+    "conversation_id": "conv_01HF3QH7N1A2B3C4D5E6F7G8H9",
+    "turn_id": "turn_004",
+    "extractor": "gpt-4o-mini@2025-04-15:date_resolver.v2",
+    "captured_at": "2026-05-21T09:16:48.910Z"
+  },
+  "language": {
+    "detected": "ar",
+    "normalized_to": "en",
+    "original_text": "ربما في منتصف أغسطس لمدة عشرة أيام"
+  },
+  "is_user_confirmed": false,
+  "notes": "Low-confidence inference from vague phrase 'maybe mid-August for ten days'. Must be confirmed before booking."
+}

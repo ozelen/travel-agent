@@ -1,0 +1,10 @@
+{
+  "schema_version": "catalog.v1",
+  "request_id": "req_X",
+  "product": "hotel",
+  "hotel": {
+    "destination": {"city": "Antalya"},
+    "check_in": "2026-08-12",
+    "check_out": "2026-08-22"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": "catalog_offer.v1",
+  "offer_id": "off_X",
+  "product": "hotel",
+  "hotel": {
+    "offer_id": "off_X",
+    "name": "Lara Beach Resort & Spa",
+    "location": {"city": "Antalya"},
+    "check_in": "2026-08-12",
+    "check_out": "2026-08-22",
+    "price": {"amount": 10450.0, "currency": "AED"}
+  },
+  "freshness": {
+    "captured_at": "2026-05-19T22:47:00.000Z",
+    "source_kind": "cache"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "@nestjs/bullmq": "^11.0.4",
+    "bullmq": "^5.78.0"
+  }
+}

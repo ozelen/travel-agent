@@ -1,0 +1,16 @@
+{
+  "languages": [
+    {
+      "code": "ar_SA",
+      "name": "Arabic (Saudi Arabia)"
+    },
+    {
+      "code": "en_GB",
+      "name": "English "
+    },
+    {
+      "code": "en_US",
+      "name": "English (United States)"
+    }
+  ]
+}

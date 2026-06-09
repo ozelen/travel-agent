@@ -1,0 +1,147 @@
+[
+  {
+    "schema_version": "mcp_tool_call.v1",
+    "tool_call_id": "tc-gc-005-001",
+    "conversation_id": "conv-gc-005",
+    "turn_id": "t-001",
+    "audit_id": "audit-gc-005-001",
+    "tool_name": "search_hotels",
+    "tool_version": "v1",
+    "args_schema_ref": "catalog.json#/$defs/HotelSearchCriteria",
+    "result_schema_ref": "catalog.json#/$defs/CatalogSearchResponse",
+    "args": {
+      "destination": {"iata": "HKT", "city": "Phuket", "country_code": "TH"},
+      "check_in": "2026-08-10",
+      "check_out": "2026-08-18",
+      "travelers": [
+        {"age_band": "adult"},
+        {"age_band": "adult"},
+        {"age_band": "child"},
+        {"age_band": "child"}
+      ],
+      "rooms": 2,
+      "budget": {"amount_max": 8000, "currency": "AED", "per": "total"}
+    },
+    "result_summary": {
+      "offers_count": 0,
+      "warnings_count": 1,
+      "warning_codes": ["upstream-unavailable"]
+    },
+    "auth": {
+      "principal_kind": "service",
+      "principal_id": "agent-api",
+      "scopes": ["catalog.search"]
+    },
+    "status": "failed",
+    "error": {
+      "code": "upstream-unavailable",
+      "message": "Upstream hotel provider returned 503 after 3 retries.",
+      "retriable": true
+    },
+    "started_at": "2026-06-03T14:00:10Z",
+    "completed_at": "2026-06-03T14:00:30Z",
+    "latency_ms": 20000,
+    "token_usage": {
+      "schema_version": "token_usage.v1",
+      "provider": "fixture",
+      "model_id": "fixture-deterministic-v1",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    "cost_usd": 0.0,
+    "metadata": {"idempotency_key": "ik-gc-005-001", "provider": "synthetic-provider-A"}
+  },
+  {
+    "schema_version": "mcp_tool_call.v1",
+    "tool_call_id": "tc-gc-005-002",
+    "conversation_id": "conv-gc-005",
+    "turn_id": "t-002",
+    "audit_id": "audit-gc-005-002",
+    "tool_name": "search_hotels",
+    "tool_version": "v1",
+    "args_schema_ref": "catalog.json#/$defs/HotelSearchCriteria",
+    "result_schema_ref": "catalog.json#/$defs/CatalogSearchResponse",
+    "args": {
+      "destination": {"iata": "HKT", "city": "Phuket", "country_code": "TH"},
+      "check_in": "2026-08-10",
+      "check_out": "2026-08-18",
+      "travelers": [
+        {"age_band": "adult"},
+        {"age_band": "adult"},
+        {"age_band": "child"},
+        {"age_band": "child"}
+      ],
+      "rooms": 2,
+      "budget": {"amount_max": 8000, "currency": "AED", "per": "total"}
+    },
+    "result_summary": {
+      "offers_count": 0,
+      "warnings_count": 1,
+      "warning_codes": ["upstream-unavailable"]
+    },
+    "auth": {
+      "principal_kind": "service",
+      "principal_id": "agent-api",
+      "scopes": ["catalog.search"]
+    },
+    "status": "failed",
+    "error": {
+      "code": "upstream-unavailable",
+      "message": "Upstream hotel provider still degraded; circuit breaker open.",
+      "retriable": true
+    },
+    "started_at": "2026-06-03T14:01:05Z",
+    "completed_at": "2026-06-03T14:01:22Z",
+    "latency_ms": 17000,
+    "token_usage": {
+      "schema_version": "token_usage.v1",
+      "provider": "fixture",
+      "model_id": "fixture-deterministic-v1",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    "cost_usd": 0.0,
+    "metadata": {"idempotency_key": "ik-gc-005-002", "provider": "synthetic-provider-A"}
+  },
+  {
+    "schema_version": "mcp_tool_call.v1",
+    "tool_call_id": "tc-gc-005-003",
+    "conversation_id": "conv-gc-005",
+    "turn_id": "t-003",
+    "audit_id": "audit-gc-005-003",
+    "tool_name": "create_quote_request",
+    "tool_version": "v1",
+    "args_schema_ref": "mcp/create_quote_request.input.json",
+    "result_schema_ref": "mcp/create_quote_request.output.json",
+    "args": {
+      "trip_intent_id": "ti-gc-005",
+      "follow_up_channel": "email",
+      "notes": "Created after two failed search_hotels with upstream-unavailable. Customer asked for callback tomorrow."
+    },
+    "result_summary": {
+      "quote_request_id": "quote-gc-005-001",
+      "status": "created"
+    },
+    "auth": {
+      "principal_kind": "service",
+      "principal_id": "agent-api",
+      "scopes": ["catalog.write.quote_request"]
+    },
+    "status": "succeeded",
+    "started_at": "2026-06-03T14:01:32Z",
+    "completed_at": "2026-06-03T14:01:38Z",
+    "latency_ms": 6000,
+    "token_usage": {
+      "schema_version": "token_usage.v1",
+      "provider": "fixture",
+      "model_id": "fixture-deterministic-v1",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    "cost_usd": 0.0,
+    "metadata": {"idempotency_key": "ik-gc-005-003"}
+  }
+]

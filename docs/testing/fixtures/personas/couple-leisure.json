@@ -1,0 +1,84 @@
+{
+  "schema_version": "customer_profile.v1",
+  "customer_id": "persona-couple-leisure",
+  "external_ids": {
+    "demo_handle": "couple-leisure-demo"
+  },
+  "display_name": {
+    "value": "Demo Leisure Couple",
+    "confidence": 1.0,
+    "source": "system_default",
+    "is_user_confirmed": true,
+    "provenance": {
+      "conversation_id": "persona-bootstrap",
+      "captured_at": "2026-01-01T00:00:00Z",
+      "extractor": "fixture-seed"
+    }
+  },
+  "home_country": {
+    "value": "AE",
+    "confidence": 1.0,
+    "source": "system_default",
+    "is_user_confirmed": true,
+    "provenance": {
+      "conversation_id": "persona-bootstrap",
+      "captured_at": "2026-01-01T00:00:00Z",
+      "extractor": "fixture-seed"
+    }
+  },
+  "home_city": {
+    "value": "Dubai",
+    "confidence": 1.0,
+    "source": "system_default",
+    "is_user_confirmed": true,
+    "provenance": {
+      "conversation_id": "persona-bootstrap",
+      "captured_at": "2026-01-01T00:00:00Z",
+      "extractor": "fixture-seed"
+    }
+  },
+  "preferences": {
+    "value": {
+      "preferred_languages": ["en"],
+      "preferred_currency": "AED",
+      "preferred_hotel_class": "upscale",
+      "preferred_board_basis": "all_inclusive",
+      "prefers_direct_flights": false,
+      "travel_pace": "balanced",
+      "activity_interests": ["culture", "fine_dining", "city_breaks"]
+    },
+    "confidence": 1.0,
+    "source": "system_default",
+    "is_user_confirmed": true,
+    "provenance": {
+      "conversation_id": "persona-bootstrap",
+      "captured_at": "2026-01-01T00:00:00Z",
+      "extractor": "fixture-seed"
+    }
+  },
+  "accessibility_needs": [],
+  "dietary_needs": [],
+  "medical_needs": [],
+  "loyalty_memberships": [],
+  "consents": [
+    {
+      "scope": "store_profile",
+      "granted": true,
+      "granted_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "scope": "store_conversation",
+      "granted": true,
+      "granted_at": "2026-01-01T00:00:00Z"
+    },
+    {
+      "scope": "llm_processing",
+      "granted": true,
+      "granted_at": "2026-01-01T00:00:00Z"
+    }
+  ],
+  "created_at": "2026-01-01T00:00:00Z",
+  "updated_at": "2026-01-01T00:00:00Z",
+  "last_seen_at": "2026-01-01T00:00:00Z",
+  "redacted": false
+}

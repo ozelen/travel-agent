@@ -1,0 +1,13 @@
+{
+  "_embedded": {
+    "regions": []
+  },
+  "_links": {
+    "self": {
+      "href": "http://fake-irix:9090/mapping/v1/regions?perPage=5&page=1"
+    }
+  },
+  "_page": 1,
+  "_page_count": 0,
+  "_total_items": 0
+}

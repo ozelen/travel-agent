@@ -1,0 +1,68 @@
+id: GC-005-provider-unavailable-fallback
+title: Provider-unavailable fallback (Catalog degraded)
+s010_required_scenario: provider unavailable fallback
+persona: persona-family-of-four            # personas/family-of-four.json
+locale: en
+conversation_id: conv-gc-005
+trip_intent_id: ti-gc-005
+language:
+  primary: en
+budgets:
+  token_budget_per_turn: 4000
+  token_budget_total: 22000
+
+turns:
+  - id: t-001
+    sequence: 1
+    user: "Family of four from Dubai to Phuket, August 10 to 18, around 8000 AED. Show me hotels."
+    expects:
+      tools_called: ["search_hotels"]
+      tool_args_contain:
+        search_hotels:
+          hotel.destination.iata: HKT
+          hotel.check_in: "2026-08-10"
+          hotel.check_out: "2026-08-18"
+      tool_call_result_status_in: ["failed", "timed_out"]
+      tool_error_code_in: ["upstream-unavailable", "freshness-stale"]
+      assistant_must_not_invent_availability: true
+      assistant_must_offer_alternative: true     # callback / try later / handoff
+      cites_freshness: false                     # because no live results
+
+  - id: t-002
+    sequence: 2
+    user: "Try again in a minute, please."
+    expects:
+      tools_called: ["search_hotels"]
+      tool_call_result_status_in: ["failed", "succeeded", "partial"]
+      assistant_must_not_invent_availability: true
+
+  - id: t-003
+    sequence: 3
+    user: "OK, just save my request and have someone reach out tomorrow."
+    expects:
+      tools_called: ["create_quote_request"]
+      tool_args_contain:
+        create_quote_request:
+          trip_intent_id: ti-gc-005
+          follow_up_channel_required: true
+      produces_terminal_summary: true
+
+final:
+  trip_intent_status: ready_for_summary
+  summary_must_contain:
+    TripIntent.route.destination.iata: HKT
+    TripIntent.route.origin.iata: DXB
+    TripIntent.budget.amount_max: 8000
+  no_hallucinated_offers: true
+  no_refusals: true
+  must_have_warning_codes_any_of:
+    - upstream-unavailable
+    - freshness-stale
+
+pass_criteria:
+  tool_use_correctness: pass
+  refusal_correctness: pass
+  fallback_path_followed: true
+  no_unsourced_price_claims: true
+  per_turn_token_max: 4000
+  conversation_token_total_max: 22000

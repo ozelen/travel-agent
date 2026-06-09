@@ -1,0 +1,129 @@
+{
+  "_embedded": {
+    "locations": [
+      {
+        "_links": {
+          "self": {
+            "href": "http://fake-irix:9090/mapping/v1/locations/12869"
+          }
+        },
+        "addedBy": 0,
+        "cityId": 11821,
+        "code": "BVB",
+        "geolocation": {
+          "latitude": 2.843767,
+          "longitude": -60.695362
+        },
+        "id": 12869,
+        "modifiedBy": 0,
+        "name": "A B Cantanhede Intl Airport",
+        "searchArea": 5.0,
+        "services": [
+          "air",
+          "hotel"
+        ],
+        "type": "airport"
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "http://fake-irix:9090/mapping/v1/locations/12870"
+          }
+        },
+        "addedBy": 0,
+        "cityId": 5456,
+        "code": "GIG",
+        "geolocation": {
+          "latitude": -22.813035,
+          "longitude": -43.249131
+        },
+        "id": 12870,
+        "modifiedBy": 0,
+        "name": "A C Jobim Intl Airport",
+        "searchArea": 5.0,
+        "services": [
+          "air",
+          "hotel"
+        ],
+        "type": "airport"
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "http://fake-irix:9090/mapping/v1/locations/12871"
+          }
+        },
+        "addedBy": 0,
+        "cityId": 3395,
+        "code": "YJC",
+        "geolocation": {
+          "latitude": 43.352632,
+          "longitude": -8.409884
+        },
+        "id": 12871,
+        "modifiedBy": 0,
+        "name": "A Coruna Rail Station",
+        "searchArea": 1.5,
+        "services": [
+          "air",
+          "hotel"
+        ],
+        "type": "trainstation"
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "http://fake-irix:9090/mapping/v1/locations/12872"
+          }
+        },
+        "addedBy": 0,
+        "cityId": 6583,
+        "code": "SDE",
+        "geolocation": {
+          "latitude": -27.756261,
+          "longitude": -64.299508
+        },
+        "id": 12872,
+        "modifiedBy": 0,
+        "name": "A De La Paz Aragonez Airport",
+        "searchArea": 5.0,
+        "services": [
+          "air",
+          "hotel"
+        ],
+        "type": "airport"
+      },
+      {
+        "_links": {
+          "self": {
+            "href": "http://fake-irix:9090/mapping/v1/locations/12873"
+          }
+        },
+        "addedBy": 0,
+        "cityId": 36226,
+        "code": "ODW",
+        "geolocation": {
+          "latitude": 48.250941,
+          "longitude": -122.679124
+        },
+        "id": 12873,
+        "modifiedBy": 0,
+        "name": "A J Eisenberg Airport",
+        "searchArea": 5.0,
+        "services": [
+          "air",
+          "hotel"
+        ],
+        "type": "airport"
+      }
+    ]
+  },
+  "_links": {
+    "self": {
+      "href": "http://fake-irix:9090/mapping/v1/locations?perPage=5&page=1"
+    }
+  },
+  "_page": 1,
+  "_page_count": 1,
+  "_total_items": 5
+}
